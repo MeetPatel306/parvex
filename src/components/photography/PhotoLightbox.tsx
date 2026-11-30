@@ -152,6 +152,11 @@ export function PhotoLightbox({ photos, index, collectionTitle, onIndexChange, o
         className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-140px)] md:w-auto text-center text-[13px] md:text-[14px] text-white/70"
       >
         {current.caption ?? current.alt}
+        {current.photographer && (
+          <span className="block mt-1 text-[11px] md:text-[12px] tracking-[0.01em] text-white/45">
+            Photo by {current.photographer}
+          </span>
+        )}
         <span className="sr-only">
           , photograph {index + 1} of {count}
         </span>

@@ -18,6 +18,8 @@ export interface Photo extends MediaItem {
   source?: string;
   /** Colour original shown in monochrome to match the collection. */
   mono?: boolean;
+  /** Who took the photograph — shown as "Photo by …" beneath it. */
+  photographer?: string;
 }
 
 export interface Video extends MediaItem {

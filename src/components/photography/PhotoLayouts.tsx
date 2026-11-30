@@ -52,43 +52,50 @@ interface FrameProps {
 }
 
 /**
- * Frame — one clickable photograph. Never stretched: shown at its own aspect
- * ratio, or (landscapes only) deliberately letterboxed in the cinematic
- * chapter.
+ * Frame — one clickable photograph with its photographer credit beneath, like
+ * an editorial caption. Never stretched: shown at its own aspect ratio, or
+ * (landscapes only) deliberately letterboxed in the cinematic chapter. Layout
+ * classes and flex sizing apply to the figure, so rows size exactly as before.
  */
 export function Frame({ photo, number, onOpen, sizes, className, style, frameRatio, objectPosition }: FrameProps) {
   return (
-    <button
-      type="button"
-      onClick={(e) => onOpen(e.currentTarget)}
-      data-cursor="View"
-      aria-label={`Open “${photo.caption ?? photo.alt}” full screen`}
-      className={cn(
-        "group relative block overflow-hidden rounded-[6px] bg-white/[0.04] cursor-zoom-in text-left",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]",
-        className
-      )}
-      style={{ aspectRatio: String(frameRatio ?? ratio(photo)), ...style }}
-    >
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes={sizes}
+    <figure className={cn("m-0 flex flex-col min-w-0", className)} style={style}>
+      <button
+        type="button"
+        onClick={(e) => onOpen(e.currentTarget)}
+        data-cursor="View"
+        aria-label={`Open “${photo.caption ?? photo.alt}” full screen`}
         className={cn(
-          "object-cover transition-[transform,filter] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]",
-          photo.mono && "img-mono"
+          "group relative block w-full overflow-hidden rounded-[6px] bg-white/[0.04] cursor-zoom-in text-left",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
         )}
-        style={objectPosition ? { objectPosition } : undefined}
-      />
-      <span
-        className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 md:p-4 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 translate-y-1 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
-        aria-hidden="true"
+        style={{ aspectRatio: String(frameRatio ?? ratio(photo)) }}
       >
-        <span className="text-[12px] md:text-[13px] text-white/90 leading-snug">{photo.caption}</span>
-        <span className="text-[11px] text-white/60 tabular-nums">{String(number).padStart(2, "0")}</span>
-      </span>
-    </button>
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          className={cn(
+            "object-cover transition-[transform,filter] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]",
+            photo.mono && "img-mono"
+          )}
+          style={objectPosition ? { objectPosition } : undefined}
+        />
+        <span
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 md:p-4 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 translate-y-1 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
+          aria-hidden="true"
+        >
+          <span className="text-[12px] md:text-[13px] text-white/90 leading-snug">{photo.caption}</span>
+          <span className="text-[11px] text-white/60 tabular-nums">{String(number).padStart(2, "0")}</span>
+        </span>
+      </button>
+      {photo.photographer && (
+        <figcaption className="mt-2 md:mt-2.5 text-[11px] md:text-[12px] leading-[1.4] tracking-[0.01em] text-white/45 truncate">
+          Photo by {photo.photographer}
+        </figcaption>
+      )}
+    </figure>
   );
 }
 
