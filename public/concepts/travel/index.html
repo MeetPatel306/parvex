@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathik Journeys — Curated group &amp; private holidays from Ahmedabad</title>
+<meta name="description" content="Pathik Journeys plans curated group departures and private holidays from Ahmedabad — Ladakh, Kerala, Rajasthan, Rann of Kutch, Bali, Vietnam, Switzerland and more. Prices per person in ₹.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121A3D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%231E2A63'/%3E%3Ccircle cx='26' cy='14' r='5' fill='%23F29E4C'/%3E%3Cpath d='M5 30 L15 16 L21 24 L26 18 L35 30Z' fill='%23E4572E'/%3E%3Cpath d='M8 33 Q20 27 32 33' stroke='%23F5ECDD' stroke-width='2' fill='none' stroke-dasharray='2 3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{
+  --sand:#F5ECDD;--sand-2:#ECDDC6;--sand-3:#DFC8A6;--paper:#FBF7F0;
+  --ink:#121A3D;--indigo:#1E2A63;--ocean:#0F4C6E;--teal:#1F7A80;
+  --sunset:#C2410C;--sunset-hot:#E4572E;--gold:#F29E4C;
+  --text:#1B2036;--muted:#585E74;--line:rgba(18,26,61,.12);
+  --ok:#1C7C54;--err:#B42318;
+  --r:18px;--r-sm:12px;
+  --shadow:0 24px 60px -28px rgba(18,26,61,.45);
+  --shadow-sm:0 8px 24px -14px rgba(18,26,61,.35);
+  --ff-d:'Fraunces',Georgia,'Times New Roman',serif;
+  --ff-b:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1200px;--hh:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--ff-b);color:var(--text);background:var(--paper);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--ff-d);line-height:1.1;margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{--bg:var(--ink);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;background:var(--bg);color:var(--fg);padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;line-height:1.2;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn:active{transform:translateY(0)}
+.btn-primary{--bg:var(--sunset)}
+.btn-primary:hover{--bg:#A8370A}
+.btn-ghost{--bg:transparent;--fg:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-light{--bg:var(--sand);--fg:var(--ink)}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ribbon */
+.pv-ribbon{position:fixed;left:14px;bottom:14px;z-index:155;display:inline-flex;align-items:center;gap:8px;background:rgba(18,26,61,.92);color:var(--sand);font-size:12px;font-weight:500;padding:7px 12px 7px 9px;border-radius:999px;text-decoration:none;backdrop-filter:blur(8px);box-shadow:var(--shadow-sm);border:1px solid rgba(245,236,221,.18);max-width:calc(100vw - 28px)}
+.pv-ribbon b{color:var(--gold);font-weight:700}
+.pv-ribbon .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.pv-ribbon:hover{background:var(--ink)}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:80;height:var(--hh);background:rgba(251,247,240,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.site-header.scrolled{border-bottom-color:var(--line);background:rgba(251,247,240,.95)}
+.hdr{display:flex;align-items:center;gap:24px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:38px;height:38px}
+.brand-name{font-family:var(--ff-d);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.brand-name small{display:block;font-family:var(--ff-b);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-top:3px}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:4px;align-items:center}
+.nav a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--text)}
+.nav a:hover{background:var(--sand)}
+.mytrips-link{position:relative}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--sunset);color:#fff;font-size:11px;font-weight:700;margin-left:4px;vertical-align:1px}
+.badge[data-zero="true"]{background:var(--sand-3);color:var(--ink)}
+.hdr-cta{flex:none}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:2px;content:"";transition:transform .25s,opacity .2s}
+.burger span{top:50%;margin-top:-1px}
+.burger span::before{left:0;right:0;top:-7px}
+.burger span::after{left:0;right:0;top:7px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:var(--sand);overflow:hidden;isolation:isolate}
+.hero-art{position:absolute;inset:0;z-index:-1}
+.hero-art svg{width:100%;height:100%}
+.hero-inner{padding:84px 0 0;display:grid;gap:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:currentColor}
+.hero h1{font-size:clamp(44px,7.4vw,104px);font-weight:600;letter-spacing:-.035em;line-height:.95;max-width:12ch;font-variation-settings:"opsz" 144}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.hero-lead{font-size:clamp(16px,1.6vw,19px);max-width:52ch;color:rgba(245,236,221,.86)}
+.finder{margin:28px 0 -1px;background:var(--paper);color:var(--text);border-radius:var(--r) var(--r) 0 0;padding:22px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end;box-shadow:0 -20px 60px -30px rgba(0,0,0,.5);position:relative}
+.finder-title{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.finder-title h2{font-size:20px}
+.finder-title p{font-size:13.5px;color:var(--muted)}
+.field{display:grid;gap:6px;min-width:0}
+.field>label,.lbl{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.input,select.input{width:100%;height:48px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:#fff;padding:0 14px;font-size:15px;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23121A3D' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+textarea.input{height:auto;min-height:96px;padding:12px 14px;resize:vertical}
+.input:hover{border-color:rgba(18,26,61,.3)}
+.input:focus{outline:none;border-color:var(--ocean);box-shadow:0 0 0 4px rgba(15,76,110,.15)}
+.input[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 4px rgba(180,35,24,.1)}
+.err{color:var(--err);font-size:13px;min-height:0;font-weight:500}
+.err:empty{display:none}
+.hint{font-size:13px;color:var(--muted)}
+.finder .btn{height:48px}
+
+/* strip */
+.strip{background:var(--paper);border-bottom:1px solid var(--line)}
+.strip ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip li{display:flex;gap:12px;align-items:flex-start;padding:22px 18px;border-left:1px solid var(--line)}
+.strip li:first-child{border-left:0;padding-left:0}
+.strip svg{width:28px;height:28px;flex:none;color:var(--sunset)}
+.strip b{display:block;font-size:14.5px}
+.strip span{font-size:13.5px;color:var(--muted)}
+
+/* sections */
+section{position:relative}
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.03em;max-width:16ch}
+.sec-head h2 em{font-style:italic;font-weight:400;color:var(--sunset)}
+.sec-head p{max-width:46ch;color:var(--muted)}
+.sand{background:var(--sand)}
+
+/* package controls */
+.controls{display:grid;gap:16px;margin-bottom:22px}
+.ctrl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--sand);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--sunset);border-color:var(--sunset);color:#fff}
+.chip svg{width:14px;height:14px}
+.sort{display:flex;align-items:center;gap:10px}
+.sort label{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.sort .input{height:42px;width:auto;min-width:200px}
+.active-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.token{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--sand);border:0;padding:6px 8px 6px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+.token span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.15);font-size:12px}
+.linkbtn{border:0;background:none;color:var(--sunset);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.result-count{font-size:14px;color:var(--muted);font-weight:500}
+.result-count strong{color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 40px -30px rgba(18,26,61,.5);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),var(--shadow)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card-art{position:relative;aspect-ratio:400/260;overflow:hidden;background:var(--sand-2)}
+.card-art svg.poster{width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-art svg.poster{transform:scale(1.045)}
+.card-region{position:absolute;left:14px;top:14px;background:rgba(251,247,240,.92);color:var(--ink);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.card-nights{position:absolute;left:14px;bottom:14px;color:#fff;font-family:var(--ff-d);font-size:15px;font-style:italic;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.heart{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(251,247,240,.92);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.heart:hover{transform:scale(1.08)}
+.heart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2}
+.heart[aria-pressed="true"] svg{fill:var(--sunset-hot);stroke:var(--sunset-hot);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-place{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.card-title{font-size:23px;letter-spacing:-.02em}
+.card-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.card-meta span{display:inline-flex;align-items:center;gap:5px}
+.card-meta svg{width:15px;height:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags li{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sand);color:var(--ink)}
+.tags li.t-group{background:#E3EEF0;color:var(--ocean)}
+.card-foot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.price{font-family:var(--ff-d);font-size:26px;font-weight:600;line-height:1;color:var(--ink)}
+.price small{display:block;font-family:var(--ff-b);font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+.price .pp{display:inline;margin:0 0 0 4px}
+.empty{text-align:center;padding:64px 20px;border:2px dashed var(--sand-3);border-radius:var(--r);background:var(--paper)}
+.empty svg{width:120px;margin:0 auto 16px}
+.empty h3{font-size:26px;margin-bottom:6px}
+.empty p{color:var(--muted);margin-bottom:18px}
+
+/* my trips */
+.mytrips{padding:56px 0;background:var(--ink);color:var(--sand)}
+.mytrips .sec-head{margin-bottom:20px}
+.mytrips .sec-head h2{font-size:clamp(28px,3.4vw,40px)}
+.mytrips .sec-head p{color:rgba(245,236,221,.7)}
+.req-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.req{background:rgba(255,255,255,.06);border:1px solid rgba(245,236,221,.14);border-radius:var(--r-sm);padding:18px;display:grid;gap:8px}
+.req-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.req-ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.req h3{font-size:19px}
+.req p{font-size:13.5px;color:rgba(245,236,221,.75)}
+.req .demo{font-size:12px;color:var(--gold)}
+.req button{justify-self:start;background:none;border:0;color:var(--sand);text-decoration:underline;cursor:pointer;font-size:13px;padding:2px 0}
+.req-empty{padding:22px;border:1.5px dashed rgba(245,236,221,.25);border-radius:var(--r-sm);color:rgba(245,236,221,.75);font-size:15px}
+.mytrips .btn-ghost{--fg:var(--sand);box-shadow:inset 0 0 0 1.5px rgba(245,236,221,.3)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:28px 24px 26px;background:var(--paper);border-radius:var(--r);border:1px solid rgba(18,26,61,.06)}
+.step-n{font-family:var(--ff-d);font-size:58px;font-style:italic;font-weight:400;line-height:1;color:var(--sunset);opacity:.9}
+.step h3{font-size:22px;margin:14px 0 8px}
+.step p{font-size:14.5px;color:var(--muted)}
+.step svg{position:absolute;right:20px;top:26px;width:34px;height:34px;color:var(--ocean);opacity:.6}
+
+/* info */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info{border-radius:var(--r);padding:34px;display:grid;gap:14px;align-content:start}
+.info h3{font-size:28px}
+.info.visa{background:var(--ocean);color:#EAF3F7}
+.info.visa p,.info.visa li{color:rgba(234,243,247,.85)}
+.info.pay{background:#fff;border:1px solid var(--line)}
+.info ul{display:grid;gap:10px}
+.info li{display:flex;gap:10px;font-size:15px}
+.info li svg{width:20px;height:20px;flex:none;margin-top:2px}
+.pay-methods{display:flex;gap:8px;flex-wrap:wrap}
+.pay-methods span{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.small-note{font-size:12.5px;opacity:.75}
+
+/* custom trip */
+.custom{background:linear-gradient(160deg,var(--indigo),var(--ink) 70%);color:var(--sand);overflow:hidden}
+.custom .sec-head p{color:rgba(245,236,221,.75)}
+.custom .sec-head h2 em{color:var(--gold)}
+.planner{background:var(--paper);color:var(--text);border-radius:var(--r);padding:34px;box-shadow:var(--shadow);max-width:880px;margin-inline:auto}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.prog-top b{font-family:var(--ff-d);font-size:22px}
+.prog-top span{font-size:13px;color:var(--muted);font-weight:600}
+.progress{height:8px;border-radius:999px;background:var(--sand);overflow:hidden}
+.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--sunset),var(--gold));border-radius:inherit;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.step-labels{display:flex;justify-content:space-between;margin:10px 0 26px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.step-labels li.on{color:var(--sunset)}
+.pstep{border:0;padding:0;margin:0;display:grid;gap:18px;animation:fade .4s ease both}
+.pstep legend{font-family:var(--ff-d);font-size:28px;font-weight:600;margin-bottom:4px;padding:0}
+@keyframes fade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:#fff;font-weight:600;font-size:15px;transition:border-color .2s,background .2s;height:100%}
+.opt span small{font-weight:400;color:var(--muted);font-size:12.5px}
+.opt input:checked+span{border-color:var(--sunset);background:#FFF3EB;box-shadow:inset 0 0 0 1px var(--sunset)}
+.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--sunset);flex:none}
+.planner-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.success{text-align:center;display:grid;gap:14px;justify-items:center;padding:10px 0;animation:fade .4s both}
+.success-ic{width:68px;height:68px;border-radius:50%;background:#E6F4EC;display:grid;place-items:center;color:var(--ok)}
+.success-ic svg{width:34px;height:34px}
+.success h3{font-size:30px}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;font-weight:700;background:var(--sand);padding:6px 14px;border-radius:10px;letter-spacing:.08em;color:var(--ink)}
+.demo-flag{display:inline-block;background:#FFF3EB;color:var(--sunset);border:1px solid #F7CBB0;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.summary{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 18px;font-size:14.5px}
+.summary dt{color:var(--muted);font-weight:500}
+.summary dd{margin:0;font-weight:600}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:20px 0;text-align:left;cursor:pointer;font-family:var(--ff-d);font-size:20px;font-weight:600;color:var(--ink)}
+.acc-btn .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:background .2s,transform .3s}
+.acc-btn .pm::before,.acc-btn .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--ink);transition:transform .3s}
+.acc-btn .pm::after{transform:rotate(90deg)}
+.acc-btn[aria-expanded="true"] .pm{background:var(--sand)}
+.acc-btn[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.acc-panel{padding:0 48px 22px 0;color:var(--muted);font-size:15.5px}
+.acc-panel p+p{margin-top:8px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:stretch}
+.contact-card{background:var(--ink);color:var(--sand);border-radius:var(--r);padding:34px;display:grid;gap:22px;align-content:start}
+.contact-card h3{font-size:30px}
+.c-line{display:flex;gap:14px;align-items:flex-start}
+.c-line svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:2px}
+.c-line b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,236,221,.6);font-weight:600}
+.c-line a{text-decoration:none;font-size:17px;font-weight:600}
+.c-line a:hover{text-decoration:underline}
+.map{position:relative;border-radius:var(--r);overflow:hidden;min-height:380px;background:#EFE4D2;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map-label{position:absolute;left:16px;bottom:16px;background:var(--paper);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:var(--shadow-sm)}
+.map-label b{display:block;font-size:14.5px;color:var(--ink)}
+
+/* footer */
+.footer{background:#0C1230;color:rgba(245,236,221,.72);padding:64px 0 90px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.footer .brand{color:var(--sand)}
+.footer .brand-name small{color:rgba(245,236,221,.55)}
+.footer h4{font-family:var(--ff-b);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.footer li+li{margin-top:8px}
+.footer a{text-decoration:none}
+.footer a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(245,236,221,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:24px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(12,18,48,.6);backdrop-filter:blur(4px);animation:fadeIn .25s both}
+@keyframes fadeIn{from{opacity:0}}
+.modal-panel{position:relative;width:min(1120px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);background:var(--paper);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);animation:modalIn .4s cubic-bezier(.2,.7,.2,1) both}
+.modal-panel:focus{outline:none}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.modal-scroll{overflow-y:auto;overscroll-behavior:contain}
+.modal-close{position:absolute;right:14px;top:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,247,240,.95);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.modal-close svg{width:18px;height:18px}
+.m-hero{position:relative;height:300px;overflow:hidden}
+.m-hero svg.poster{width:100%;height:100%}
+.m-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(12,18,48,.78))}
+.m-hero-text{position:absolute;left:32px;right:32px;bottom:26px;z-index:2;color:#fff}
+.m-hero-text p{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.m-hero-text h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;margin:6px 0 10px}
+.m-hero-text .tags li{background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.m-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;padding:32px}
+.m-main{display:grid;gap:28px;align-content:start;min-width:0}
+.m-main h3,.m-side h3{font-size:24px;margin-bottom:12px}
+.m-lead{font-size:17px;color:var(--text)}
+.m-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m-facts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.m-facts b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.m-facts span{font-weight:700;color:var(--ink)}
+.itin .acc-btn{font-size:17px;padding:16px 0}
+.itin .day{font-family:var(--ff-b);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sunset);display:block;margin-bottom:2px}
+.itin .acc-panel{font-size:15px;padding-right:20px}
+.itin-actions{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.incexc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.incexc ul{display:grid;gap:8px;font-size:14.5px}
+.incexc li{display:flex;gap:9px}
+.incexc li svg{width:18px;height:18px;flex:none;margin-top:3px}
+.ic-ok{color:var(--ok)}.ic-no{color:var(--err)}
+.note{border-radius:var(--r-sm);padding:16px 18px;background:#E8F1F4;color:#0B3A54;font-size:14.5px;display:flex;gap:12px}
+.note svg{width:22px;height:22px;flex:none}
+.deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.dep{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;display:grid;gap:2px;transition:border-color .2s,background .2s;width:100%}
+.dep:hover{border-color:var(--ink)}
+.dep[aria-pressed="true"]{border-color:var(--sunset);background:#FFF3EB}
+.dep b{font-size:15px;color:var(--ink)}
+.dep small{font-size:12.5px;color:var(--muted)}
+.dep .peak{color:var(--sunset);font-weight:700}
+.m-side{display:grid;gap:20px;align-content:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:14px}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--r-sm);background:#fff;height:48px;overflow:hidden}
+.stepper button{width:44px;height:100%;border:0;background:transparent;cursor:pointer;font-size:20px;color:var(--ink);flex:none}
+.stepper button:hover{background:var(--sand)}
+.stepper input{flex:1;min-width:0;border:0;text-align:center;font-weight:700;font-size:16px;height:100%;background:transparent;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper:focus-within{border-color:var(--ocean);box-shadow:0 0 0 4px rgba(15,76,110,.15)}
+.ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.ages:empty{display:none}
+.ages .input{height:42px}
+.addons{border:0;padding:0;margin:0;display:grid;gap:10px}
+.addons legend{padding:0;margin-bottom:8px}
+.addons .check{justify-content:space-between;background:var(--paper);padding:12px 14px;border-radius:12px;border:1px solid var(--line)}
+.addons .check span{flex:1}
+.addons .check em{font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
+.breakdown{display:grid;gap:7px;margin:0;font-size:14px;padding:14px 0 0;border-top:1px dashed var(--line)}
+.breakdown div{display:flex;justify-content:space-between;gap:12px}
+.breakdown dt{color:var(--muted)}
+.breakdown dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
+.breakdown .sub{border-top:1px solid var(--line);padding-top:7px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--ink);color:var(--sand);border-radius:12px;padding:14px 16px}
+.total span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.total strong{font-family:var(--ff-d);font-size:28px;color:#fff}
+.tel{display:flex;align-items:stretch}
+.tel span{display:grid;place-items:center;padding:0 12px;background:var(--sand);border:1.5px solid var(--line);border-right:0;border-radius:var(--r-sm) 0 0 var(--r-sm);font-weight:600;font-size:15px}
+.tel .input{border-radius:0 var(--r-sm) var(--r-sm) 0}
+.demo-note{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* toast */
+.toast{position:fixed;right:18px;bottom:18px;z-index:160;background:var(--ink);color:var(--sand);padding:12px 18px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:var(--shadow);transform:translateY(20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 36px)}
+.toast.show{opacity:1;transform:none}
+
+/* reveal */
+.reveal-on .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .rv.in{opacity:1;transform:none}
+
+/* hero anim */
+.sunpulse{animation:sun 7s ease-in-out infinite alternate;transform-origin:1040px 470px}
+@keyframes sun{to{transform:translateY(-10px) scale(1.03)}}
+.flight{stroke-dasharray:4 10;animation:dash 30s linear infinite}
+@media (max-width:760px){.flight{display:none}}
+@keyframes dash{to{stroke-dashoffset:-560}}
+.twinkle{animation:tw 3.5s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.25}}
+
+/* responsive */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .finder{grid-template-columns:repeat(2,1fr)}
+  .finder .btn{grid-column:1/-1}
+  .m-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:960px){
+  .burger{display:block}
+  .hdr-cta{display:none}
+  .nav{position:fixed;left:0;right:0;top:var(--hh);background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:12px 20px 20px;display:none;margin:0}
+  .nav.open{display:block;animation:fadeIn .2s}
+  .nav ul{flex-direction:column;align-items:stretch}
+  .nav a{padding:14px 12px;font-size:17px;border-radius:12px}
+  .nav .nav-cta{display:block;margin-top:8px}
+  .nav .nav-cta a{background:var(--sunset);color:#fff;text-align:center}
+  .strip ul{grid-template-columns:1fr 1fr}
+  .strip li:nth-child(3){border-left:0;padding-left:0}
+  .strip li{border-top:1px solid var(--line)}
+  .strip li:nth-child(-n+2){border-top:0}
+  .info-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .faq-grid{gap:20px}
+}
+@media (min-width:961px){.nav .nav-cta{display:none}}
+@media (max-width:640px){
+  .wrap{width:min(100% - 32px,var(--wrap))}
+  .sec{padding:68px 0}
+  .hero-inner{padding-top:52px}
+  .finder{grid-template-columns:1fr;padding:18px}
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .strip ul{grid-template-columns:1fr}
+  .strip li{border-left:0!important;padding-left:0;border-top:1px solid var(--line)!important}
+  .strip li:first-child{border-top:0!important}
+  .ctrl-row{align-items:stretch}
+  .seg{width:100%}.seg button{flex:1;padding:9px 8px}
+  .sort{width:100%}.sort .input{flex:1;min-width:0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .chip{flex:none}
+  .modal{padding:0;place-items:end stretch}
+  .modal-panel{max-height:100dvh;height:100dvh;border-radius:0}
+  .m-hero{height:230px}
+  .m-hero-text{left:20px;right:20px;bottom:18px}
+  .m-grid{padding:20px;gap:26px}
+  .m-facts{grid-template-columns:1fr 1fr}
+  .incexc,.row2{grid-template-columns:1fr}
+  .planner{padding:22px 18px}
+  .step-labels{display:none}
+  .step-labels+*{margin-top:22px}
+  .info{padding:24px}
+  .contact-card{padding:26px}
+  .foot-grid{grid-template-columns:1fr}
+  .acc-panel{padding-right:0}
+  .pv-ribbon{font-size:11px;left:10px;bottom:10px}
+  .toast{bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal-on .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<a class="pv-ribbon" href="https://parvex-mocha.vercel.app/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span>Concept project by <b>Parvex</b> — fictional brand, demo only</span></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap hdr">
+    <a class="brand" href="#top" aria-label="Pathik Journeys — home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1E2A63"/><circle cx="26" cy="14" r="5" fill="#F29E4C"/><path d="M5 30 L15 16 L21 24 L26 18 L35 30Z" fill="#E4572E"/><path d="M8 33 Q20 27 32 33" stroke="#F5ECDD" stroke-width="2" fill="none" stroke-dasharray="2 3"/></svg>
+      <span class="brand-name">Pathik<small>Journeys</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#process">How we plan</a></li>
+        <li><a href="#travel-info">Visa &amp; payments</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="mytrips-link" href="#my-trips">My trips <span class="badge" id="req-badge" data-zero="true" aria-label="0 trip requests">0</span></a></li>
+        <li class="nav-cta"><a href="#custom">Plan my trip</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary hdr-cta" href="#custom">Plan my trip</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0E1436"/><stop offset=".42" stop-color="#2A2560"/><stop offset=".7" stop-color="#8C3B4F"/><stop offset=".9" stop-color="#E06A3A"/><stop offset="1" stop-color="#F29E4C"/>
+          </linearGradient>
+          <radialGradient id="hglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD08A" stop-opacity=".85"/><stop offset=".4" stop-color="#F29E4C" stop-opacity=".35"/><stop offset="1" stop-color="#F29E4C" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B3E73"/><stop offset="1" stop-color="#3B2B5E"/></linearGradient>
+          <linearGradient id="hm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36295A"/><stop offset="1" stop-color="#241D47"/></linearGradient>
+          <linearGradient id="hm3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1840"/><stop offset="1" stop-color="#121A3D"/></linearGradient>
+          <linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E48A4E" stop-opacity=".55"/><stop offset="1" stop-color="#121A3D" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="1440" height="760" fill="url(#hsky)"/>
+        <g fill="#fff">
+          <circle class="twinkle" cx="120" cy="80" r="1.6"/><circle cx="260" cy="150" r="1.1" opacity=".7"/><circle class="twinkle" cx="420" cy="60" r="1.3" style="animation-delay:1s"/><circle cx="610" cy="120" r="1" opacity=".6"/><circle class="twinkle" cx="780" cy="50" r="1.5" style="animation-delay:2s"/><circle cx="930" cy="140" r="1.1" opacity=".7"/><circle class="twinkle" cx="1120" cy="70" r="1.4" style="animation-delay:.5s"/><circle cx="1290" cy="120" r="1.2" opacity=".6"/><circle class="twinkle" cx="1380" cy="40" r="1.3" style="animation-delay:1.6s"/><circle cx="60" cy="210" r="1" opacity=".5"/><circle cx="1220" cy="220" r="1" opacity=".5"/><circle cx="700" cy="230" r="1" opacity=".5"/>
+        </g>
+        <g class="sunpulse"><circle cx="1040" cy="470" r="260" fill="url(#hglow)"/><circle cx="1040" cy="470" r="92" fill="#FFC774"/><circle cx="1040" cy="470" r="92" fill="#FFE1A8" opacity=".5"/></g>
+        <path class="flight" d="M180 420 C 420 200, 820 160, 1260 250" fill="none" stroke="#F5ECDD" stroke-opacity=".55" stroke-width="2"/>
+        <g transform="translate(1262 248) rotate(14)" fill="#F5ECDD"><path d="M-14 0 L10 -2 L16 0 L10 2Z"/><path d="M-2 -1 L-8 -10 L-4 -10 L4 -1Z"/><path d="M-2 1 L-8 10 L-4 10 L4 1Z"/><path d="M-12 -1 L-15 -5 L-13 -5 L-9 -1Z"/></g>
+        <path d="M0 520 L90 470 L160 500 L270 400 L340 450 L420 380 L520 470 L600 430 L700 500 L800 455 L880 505 L1000 440 L1080 490 L1180 410 L1270 470 L1340 430 L1440 480 L1440 760 L0 760Z" fill="url(#hm1)"/>
+        <path d="M270 400 L250 418 L262 414 L270 424 L280 414 L292 420Z M420 380 L404 396 L416 394 L424 402 L432 394 L440 398Z M1180 410 L1162 428 L1176 424 L1184 432 L1192 424 L1204 428Z" fill="#E9D9EA" opacity=".55"/>
+        <path d="M0 590 Q160 540 300 570 T620 560 Q760 545 880 580 T1180 565 Q1320 550 1440 575 L1440 760 L0 760Z" fill="url(#hm2)"/>
+        <rect x="0" y="600" width="1440" height="80" fill="url(#hsea)" opacity=".5"/>
+        <path d="M0 640 Q220 600 470 630 Q700 660 930 625 Q1180 590 1440 630 L1440 760 L0 760Z" fill="url(#hm3)"/>
+        <g fill="#0B1030">
+          <path d="M120 640 q4 -40 -6 -78" stroke="#0B1030" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M114 562 q-28 -2 -44 16 M114 562 q-20 -18 -46 -14 M114 562 q4 -24 26 -30 M114 562 q24 -8 44 6 M114 562 q22 6 30 28" stroke="#0B1030" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M1330 650 q-6 -36 6 -66" stroke="#0B1030" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M1336 584 q-24 -4 -38 10 M1336 584 q-16 -16 -38 -12 M1336 584 q6 -20 24 -24 M1336 584 q20 -4 36 8" stroke="#0B1030" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Curated holidays from Ahmedabad</p>
+      <h1 id="hero-title">Go the <em>long way</em> round.</h1>
+      <p class="hero-lead">Small-group departures and private holidays across India and abroad — planned by people who answer the phone, priced clearly in rupees, with the paperwork handled.</p>
+      <form class="finder" id="finder" aria-labelledby="finder-title">
+        <div class="finder-title"><h2 id="finder-title">Find your trip</h2><p>Pick what matters — we’ll narrow the list.</p></div>
+        <div class="field"><label for="f-region">Destination</label>
+          <select class="input" id="f-region"><option value="all">India or abroad</option><option value="india">Within India</option><option value="intl">International</option></select></div>
+        <div class="field"><label for="f-month">Month</label>
+          <select class="input" id="f-month"><option value="">Any month</option></select></div>
+        <div class="field"><label for="f-dur">Duration</label>
+          <select class="input" id="f-dur"><option value="">Any length</option><option value="short">Short break · up to 4 nights</option><option value="mid">5–7 nights</option><option value="long">8 nights or more</option></select></div>
+        <div class="field"><label for="f-budget">Budget per person</label>
+          <select class="input" id="f-budget"><option value="">Any budget</option><option value="u30">Under ₹30,000</option><option value="30-60">₹30,000 – ₹60,000</option><option value="60-100">₹60,000 – ₹1,00,000</option><option value="100+">Above ₹1,00,000</option></select></div>
+        <button class="btn btn-primary" type="submit">Show trips
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+  <div class="strip">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5M13.5 15c.9-.7 1.9-1 3-1 2.2 0 3.9 1.4 4.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>Small group departures</b><span>Fixed dates with a trip host</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><div><b>Private trips, your dates</b><span>Any listed trip, reshaped for you</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v9a2.5 2.5 0 01-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 014 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>One planner, start to finish</b><span>Same person before and during</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>Visa &amp; paperwork help</b><span>Checklists and document review</span></div></li>
+    </ul>
+  </div>
+
+  <!-- PACKAGES -->
+  <section class="sec" id="packages" aria-labelledby="pk-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="pk-title">Twelve trips, <em>planned properly.</em></h2>
+        <p>Every price is “from”, per person, on twin sharing. Open a trip for the day-by-day plan, group departure dates and a live price for your party.</p>
+      </div>
+      <div class="controls">
+        <div class="ctrl-row">
+          <div class="seg" role="group" aria-label="Region">
+            <button type="button" data-region="all" aria-pressed="true">All</button>
+            <button type="button" data-region="india" aria-pressed="false">India</button>
+            <button type="button" data-region="intl" aria-pressed="false">International</button>
+          </div>
+          <div class="sort"><label for="sort">Sort by</label>
+            <select class="input" id="sort">
+              <option value="rec">Recommended</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="dur-asc">Duration: shortest first</option>
+              <option value="dur-desc">Duration: longest first</option>
+            </select></div>
+        </div>
+        <div class="chips" role="group" aria-label="Trip style" id="chips"></div>
+        <div class="ctrl-row">
+          <p class="result-count" id="result-count" tabindex="-1" aria-live="polite"></p>
+          <div class="active-filters" id="active-filters"></div>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="86" cy="26" r="12" fill="#F29E4C" opacity=".7"/><path d="M0 70 L30 36 L50 54 L70 30 L120 70Z" fill="#DFC8A6"/><path d="M10 74 Q60 60 110 74" stroke="#1E2A63" stroke-width="2" fill="none" stroke-dasharray="3 5"/></svg>
+        <h3>No trips match — yet.</h3>
+        <p>Try loosening a filter, or tell us what you have in mind and we’ll plan it privately.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-ghost" type="button" id="empty-clear">Clear all filters</button><a class="btn btn-primary" href="#custom">Plan a custom trip</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY TRIPS -->
+  <section class="mytrips" id="my-trips" aria-labelledby="mt-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 id="mt-title">My trip requests</h2></div>
+        <p>Saved on this device only. In this demo nothing is sent anywhere.</p>
+      </div>
+      <div id="req-wrap"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec sand" id="process" aria-labelledby="pr-title">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="pr-title">How we <em>plan</em> a trip</h2>
+        <p>No call-centre hand-offs. One planner takes your trip from first chat to the drive home.</p>
+      </div>
+      <ol class="steps" style="list-style:none;padding:0;margin:0">
+        <li class="step rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3h11A2.5 2.5 0 0120 5.5v9a2.5 2.5 0 01-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 014 14.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="step-n">01</span><h3>A proper conversation</h3><p>A short call about who’s travelling, pace, food, budget and anything you want to avoid. No forms to fill twice.</p></li>
+        <li class="step rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M15 4v4h4 M8 12h8 M8 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="step-n">02</span><h3>A draft you can edit</h3><p>A day-by-day plan with hotels named, drive times noted and a clear rupee price. Change it as often as you like.</p></li>
+        <li class="step rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/></svg><span class="step-n">03</span><h3>Confirm with part-payment</h3><p>Hold your trip with a part-payment by UPI or card. Vouchers, tickets and a packing list follow.</p></li>
+        <li class="step rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8 M15 7h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step-n">04</span><h3>Travel, supported</h3><p>Your planner stays on WhatsApp through the trip for changes, delays and the odd lost charger.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- VISA & PAYMENTS -->
+  <section class="sec" id="travel-info" aria-labelledby="ti-title">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 id="ti-title">Before you <em>go</em></h2><p>The practical bits, explained up front.</p></div>
+      <div class="info-grid">
+        <article class="info visa rv">
+          <h3>Visa help for international trips</h3>
+          <p>We don’t issue visas — embassies do — but we make the process far less painful.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>A destination-specific document checklist for each traveller</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Review of forms, photos and supporting documents before submission</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hotel and flight confirmations formatted the way consulates expect</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Guidance on e-visa and visa-on-arrival rules where they apply</li>
+          </ul>
+          <p class="small-note">Visa fees are payable at actuals. Approval and timelines are decided by the embassy; rules can change, so we re-check them at booking.</p>
+        </article>
+        <article class="info pay rv">
+          <h3>Paying for your trip</h3>
+          <div class="pay-methods" aria-label="Accepted payment methods"><span>UPI</span><span>Debit card</span><span>Credit card</span><span>Net banking</span></div>
+          <ul>
+            <li><svg class="ic-ok" aria-hidden="true"><use href="#i-check"/></svg><span><b>Part-payment to confirm:</b> 25% holds your seats and rooms.</span></li>
+            <li><svg class="ic-ok" aria-hidden="true"><use href="#i-check"/></svg><span><b>Balance:</b> due 21 days before departure — we send a reminder.</span></li>
+            <li><svg class="ic-ok" aria-hidden="true"><use href="#i-check"/></svg><span><b>Taxes shown separately:</b> 5% GST on tour packages; TCS on international packages as per Indian tax rules.</span></li>
+            <li><svg class="ic-ok" aria-hidden="true"><use href="#i-check"/></svg><span><b>Invoices</b> with GSTIN on request for company travel.</span></li>
+          </ul>
+          <p class="small-note">This is a demo website — no payments can be made here.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM TRIP -->
+  <section class="sec custom" id="custom" aria-labelledby="ct-title">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 id="ct-title">Plan a <em>custom</em> trip</h2><p>Five quick steps. Your planner comes back with a draft itinerary and a clear price.</p></div>
+      <div class="planner rv" id="planner">
+        <form id="plan-form" novalidate>
+          <div class="prog-top"><b id="plan-step-title">Where</b><span id="plan-step-count">Step 1 of 5</span></div>
+          <div class="progress" role="progressbar" aria-label="Planner progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="plan-bar"></span></div>
+          <ol class="step-labels" id="plan-labels" style="list-style:none;padding:0"><li class="on">Where</li><li>When</li><li>Who</li><li>Budget</li><li>Interests</li></ol>
+
+          <fieldset class="pstep" data-step="1">
+            <legend>Where would you like to go?</legend>
+            <div class="opts" role="radiogroup" aria-label="Region">
+              <label class="opt"><input type="radio" name="p-region" value="Within India" required><span>Within India<small>Mountains, coast, heritage</small></span></label>
+              <label class="opt"><input type="radio" name="p-region" value="International"><span>International<small>Short-haul or long-haul</small></span></label>
+              <label class="opt"><input type="radio" name="p-region" value="Not sure yet"><span>Not sure yet<small>Suggest something</small></span></label>
+            </div>
+            <p class="err" id="e-p-region" role="alert"></p>
+            <div class="field"><label for="p-places">Places on your mind (optional)</label><input class="input" id="p-places" name="p-places" placeholder="e.g. Meghalaya, Japan, somewhere with snow"></div>
+          </fieldset>
+
+          <fieldset class="pstep" data-step="2" hidden>
+            <legend>When are you travelling?</legend>
+            <div class="row2">
+              <div class="field"><label for="p-month">Month</label><select class="input" id="p-month" name="p-month" aria-describedby="e-p-month"><option value="">Choose a month</option></select><p class="err" id="e-p-month" role="alert"></p></div>
+              <div class="field"><label for="p-nights">Trip length</label><select class="input" id="p-nights" name="p-nights" aria-describedby="e-p-nights"><option value="">Choose length</option><option>3–4 nights</option><option>5–7 nights</option><option>8–10 nights</option><option>11 nights or more</option></select><p class="err" id="e-p-nights" role="alert"></p></div>
+            </div>
+            <label class="check"><input type="checkbox" id="p-flex"> My dates are flexible by a week or so</label>
+          </fieldset>
+
+          <fieldset class="pstep" data-step="3" hidden>
+            <legend>Who’s coming along?</legend>
+            <div class="row2">
+              <div class="field"><label for="p-adults">Adults (12+)</label><div class="stepper"><button type="button" data-ps="p-adults" data-d="-1" aria-label="Fewer adults">−</button><input id="p-adults" type="number" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-ps="p-adults" data-d="1" aria-label="More adults">+</button></div></div>
+              <div class="field"><label for="p-kids">Children (under 12)</label><div class="stepper"><button type="button" data-ps="p-kids" data-d="-1" aria-label="Fewer children">−</button><input id="p-kids" type="number" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-ps="p-kids" data-d="1" aria-label="More children">+</button></div></div>
+            </div>
+            <span class="lbl" id="p-who-l">Travelling as</span>
+            <div class="opts" role="radiogroup" aria-labelledby="p-who-l">
+              <label class="opt"><input type="radio" name="p-who" value="Couple"><span>Couple</span></label>
+              <label class="opt"><input type="radio" name="p-who" value="Family"><span>Family</span></label>
+              <label class="opt"><input type="radio" name="p-who" value="Friends"><span>Friends</span></label>
+              <label class="opt"><input type="radio" name="p-who" value="Solo"><span>Solo</span></label>
+              <label class="opt"><input type="radio" name="p-who" value="Office / group"><span>Office / group</span></label>
+            </div>
+            <p class="err" id="e-p-who" role="alert"></p>
+          </fieldset>
+
+          <fieldset class="pstep" data-step="4" hidden>
+            <legend>What budget feels right?</legend>
+            <span class="lbl" id="p-bud-l">Per person, excluding taxes</span>
+            <div class="opts" role="radiogroup" aria-labelledby="p-bud-l">
+              <label class="opt"><input type="radio" name="p-budget" value="Under ₹30,000"><span>Under ₹30k</span></label>
+              <label class="opt"><input type="radio" name="p-budget" value="₹30,000 – ₹60,000"><span>₹30k – ₹60k</span></label>
+              <label class="opt"><input type="radio" name="p-budget" value="₹60,000 – ₹1,00,000"><span>₹60k – ₹1L</span></label>
+              <label class="opt"><input type="radio" name="p-budget" value="Above ₹1,00,000"><span>Above ₹1L</span></label>
+            </div>
+            <p class="err" id="e-p-budget" role="alert"></p>
+            <span class="lbl" id="p-stay-l">Stay style</span>
+            <div class="opts" role="radiogroup" aria-labelledby="p-stay-l">
+              <label class="opt"><input type="radio" name="p-stay" value="Comfort" checked><span>Comfort<small>Clean, well-located 3★</small></span></label>
+              <label class="opt"><input type="radio" name="p-stay" value="Premium"><span>Premium<small>4★ and character stays</small></span></label>
+              <label class="opt"><input type="radio" name="p-stay" value="Luxury"><span>Luxury<small>5★, villas, special stays</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="pstep" data-step="5" hidden>
+            <legend>What do you enjoy?</legend>
+            <div class="opts" id="p-interests" aria-describedby="e-p-int">
+              <label class="opt"><input type="checkbox" name="p-int" value="Mountains"><span>Mountains</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Beaches"><span>Beaches</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Heritage"><span>Heritage</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Wildlife"><span>Wildlife</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Food"><span>Food</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Adventure"><span>Adventure</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Slow &amp; relaxed"><span>Slow &amp; relaxed</span></label>
+              <label class="opt"><input type="checkbox" name="p-int" value="Shopping"><span>Shopping</span></label>
+            </div>
+            <p class="err" id="e-p-int" role="alert"></p>
+            <div class="row2">
+              <div class="field"><label for="p-name">Your name</label><input class="input" id="p-name" autocomplete="name" aria-describedby="e-p-name"><p class="err" id="e-p-name" role="alert"></p></div>
+              <div class="field"><label for="p-mobile">Mobile number</label><div class="tel"><span>+91</span><input class="input" id="p-mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile" aria-describedby="e-p-mobile"></div><p class="err" id="e-p-mobile" role="alert"></p></div>
+            </div>
+          </fieldset>
+
+          <div class="planner-nav">
+            <button class="btn btn-ghost" type="button" id="plan-back" disabled>Back</button>
+            <button class="btn btn-primary" type="submit" id="plan-next">Next</button>
+          </div>
+        </form>
+        <div id="plan-done" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="sec-head rv" style="margin:0"><h2 id="faq-title">Questions, <em>answered</em></h2><p>Can’t see yours? Call or WhatsApp us — a planner will pick up.</p></div>
+      <div class="acc rv" id="faq-acc"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec sand" id="contact" aria-labelledby="co-title">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 id="co-title">Come say <em>kem cho</em></h2><p>Drop in for a chai and a map session, or reach us however suits you.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card rv">
+          <h3>Pathik House</h3>
+          <div class="c-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Visit</b><address style="font-style:normal;font-size:17px;font-weight:600">Pathik House, Navrangpura,<br>Ahmedabad, Gujarat</address></div></div>
+          <div class="c-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><b>Call or WhatsApp</b><a href="tel:+919000000000">+91 90000 00000</a></div></div>
+          <div class="c-line"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Email</b><a href="mailto:hello@pathik.example">hello@pathik.example</a></div></div>
+          <div class="c-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>Hours</b><span style="font-weight:600">Mon–Sat, 10:00–19:00</span></div></div>
+          <a class="btn btn-light" href="#custom">Start planning online</a>
+        </div>
+        <div class="map rv" role="img" aria-label="Stylised map showing Pathik House in Navrangpura, Ahmedabad">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="600" height="400" fill="#EFE4D2"/>
+            <g fill="#E5D6BE"><rect x="30" y="30" width="120" height="80" rx="8"/><rect x="180" y="20" width="150" height="90" rx="8"/><rect x="360" y="40" width="90" height="70" rx="8"/><rect x="480" y="20" width="100" height="110" rx="8"/><rect x="20" y="150" width="140" height="110" rx="8"/><rect x="200" y="160" width="110" height="80" rx="8"/><rect x="350" y="150" width="120" height="100" rx="8"/><rect x="40" y="300" width="160" height="80" rx="8"/><rect x="240" y="290" width="130" height="90" rx="8"/><rect x="420" y="300" width="160" height="80" rx="8"/></g>
+            <path d="M440 260 C 470 240 520 250 560 230 L600 220 L600 300 C 560 290 520 300 480 285Z" fill="#CFE0D4"/>
+            <circle cx="95" cy="205" r="26" fill="#CFE0D4"/>
+            <path d="M-10 130 C 150 140 300 120 610 140" stroke="#fff" stroke-width="16" fill="none"/>
+            <path d="M170 -10 C 180 120 175 260 190 410" stroke="#fff" stroke-width="14" fill="none"/>
+            <path d="M-10 275 C 200 280 400 270 610 285" stroke="#fff" stroke-width="12" fill="none"/>
+            <path d="M335 -10 C 340 150 330 260 340 410" stroke="#fff" stroke-width="10" fill="none"/>
+            <path d="M470 -10 L 480 140" stroke="#fff" stroke-width="8" fill="none"/>
+            <path d="M-10 130 C 150 140 300 120 610 140" stroke="#F2C48D" stroke-width="3" fill="none" stroke-dasharray="10 8"/>
+            <text x="20" y="124" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#8A7A60" font-weight="600">C G ROAD</text>
+            <text x="200" y="300" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#8A7A60" font-weight="600">UNIVERSITY AREA</text>
+            <text x="470" y="270" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#6E8F78" font-weight="600">PARK</text>
+            <g transform="translate(258 132)">
+              <circle r="34" fill="#C2410C" opacity=".14"><animate attributeName="r" values="18;38;18" dur="3s" repeatCount="indefinite"/></circle>
+              <path d="M0 0 C -14 -16 -16 -24 -16 -30 A16 16 0 0 1 16 -30 C 16 -24 14 -16 0 0Z" fill="#C2410C"/>
+              <circle cy="-30" r="6" fill="#fff"/>
+            </g>
+          </svg>
+          <div class="map-label"><b>Pathik House</b>Navrangpura, Ahmedabad · map placeholder</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="display:grid;gap:14px;align-content:start">
+        <a class="brand" href="#top" aria-label="Pathik Journeys — back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F5ECDD"/><circle cx="26" cy="14" r="5" fill="#F29E4C"/><path d="M5 30 L15 16 L21 24 L26 18 L35 30Z" fill="#E4572E"/><path d="M8 33 Q20 27 32 33" stroke="#1E2A63" stroke-width="2" fill="none" stroke-dasharray="2 3"/></svg><span class="brand-name">Pathik<small>Journeys</small></span></a>
+        <p>Curated group departures and private holidays, planned from Ahmedabad.</p>
+      </div>
+      <div><h4>Trips</h4><ul><li><a href="#packages" data-quick="india">India</a></li><li><a href="#packages" data-quick="intl">International</a></li><li><a href="#packages" data-quick="Group departure">Group departures</a></li><li><a href="#custom">Custom trip</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#process">How we plan</a></li><li><a href="#travel-info">Visa &amp; payments</a></li><li><a href="#faq">FAQ</a></li><li><a href="#my-trips">My trip requests</a></li></ul></div>
+      <div><h4>Reach us</h4><ul><li><a href="tel:+919000000000">+91 90000 00000</a></li><li><a href="mailto:hello@pathik.example">hello@pathik.example</a></li><li>Navrangpura, Ahmedabad</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Pathik Journeys. A fictional brand — demo website, no real bookings.</p>
+      <p>Designed &amp; built by <a href="https://parvex-mocha.vercel.app/" target="_blank" rel="noopener" style="color:var(--gold)">Parvex</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="Close trip details"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="modal-scroll" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollToEl = el => el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtDay = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long' });
+const makeRef = (prefix) => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += a[Math.floor(Math.random() * a.length)]; return prefix + s; };
+
+/* ---------- Data ---------- */
+const INC = {
+  india: ['Handpicked hotels / camps on twin sharing', 'Daily breakfast and dinner', 'All transfers and sightseeing by private vehicle or AC coach as listed', 'Trip host on fixed group departures', '24×7 planner support on WhatsApp'],
+  intl: ['Return economy flights from Ahmedabad (connections where needed)', 'Handpicked 3★/4★ hotels on twin sharing with daily breakfast', 'Airport-hotel arrival and departure transfers on group dates', 'Sightseeing and entry tickets as listed in the itinerary', 'Visa assistance: checklist and document review', 'Trip host on fixed group departures']
+};
+const EXC = {
+  india: ['Flights or trains to the start point', 'Lunches, unless mentioned', 'Personal expenses, tips and laundry', 'Camera fees and activities marked optional', 'Travel insurance (available as an add-on)'],
+  intl: ['Visa fees (at actuals)', 'TCS as applicable under Indian tax rules', 'Lunches and dinners, unless mentioned', 'City / tourism taxes paid at hotels', 'Personal expenses, tips and optional activities', 'Travel insurance (available as an add-on)']
+};
+
+const PKGS = [
+  { id:'ladakh', region:'india', place:'Ladakh', title:'High Passes of Ladakh', nights:6, price:38900, months:[6,7,8,9], best:'Jun – Sep', tags:['Adventure','Group departure'], scene:'mountains', seed:11,
+    pal:{ sky:['#2B4C8C','#F4C79A'], sun:'#FFE3B0', sunAt:[300,92,22], l:[['#7D8DB8','#55618E'],['#8C5F6B','#5A3E52'],['#2E2447','#1A1530']] },
+    blurb:'Monasteries clinging to cliffs, a night under the stars by Pangong Tso and the drive over Khardung La — paced with a proper acclimatisation day so the altitude stays a thrill, not a headache.',
+    extraInc:['Inner Line permits and environment fees','Oxygen cylinder in each vehicle'],
+    days:[
+      ['Arrive in Leh — take it slow','Airport pickup and a full day of rest to acclimatise at 3,500 m. Late afternoon stroll to Shanti Stupa for sunset over the valley.'],
+      ['Leh monasteries','Hemis, Thiksey and the old Shey Palace. Evening free in Leh Market for apricots and pashmina browsing.'],
+      ['Over Khardung La to Nubra','Cross one of the highest motorable passes, descend to the Nubra valley, visit Diskit Monastery. Overnight in a Hunder camp.'],
+      ['Hunder dunes and Turtuk','Morning by the double-humped camels on the dunes, then a drive to Turtuk village near the Shyok river. Back to camp.'],
+      ['Nubra to Pangong Tso','Take the Shyok river route to Pangong. Watch the lake change colour through the afternoon. Lakeside camp overnight.'],
+      ['Pangong to Leh via Chang La','Sunrise at the lake, then over Chang La back to Leh. Farewell dinner with the group.'],
+      ['Depart Leh','Breakfast and airport drop for your onward flight.']],
+    deps:[{d:'2027-06-05'},{d:'2027-06-19',peak:true},{d:'2027-07-10'},{d:'2027-08-14'},{d:'2027-09-04'}] },
+
+  { id:'kerala', region:'india', place:'Kerala', title:'Backwaters & Tea Hills', nights:5, price:27500, months:[9,10,11,12,1,2,3], best:'Sep – Mar', tags:['Family','Honeymoon'], scene:'backwater', seed:23,
+    pal:{ sky:['#F6B26B','#FBE3B8'], sun:'#FFF0C9', sunAt:[290,112,24], l:[['#5E8C5A','#3E6B3F'],['#2F5A39','#1E3E27'],['#2E6E73','#173F48']], dark:'#132A1F' },
+    blurb:'Fort Kochi’s fishing nets, misty tea estates in Munnar, a spice-garden walk in Thekkady and a private houseboat night drifting through Alleppey’s canals.',
+    extraInc:['Private houseboat with all meals on Day 5','Kathakali performance tickets in Kochi'],
+    days:[
+      ['Arrive in Kochi','Pickup from Kochi airport. Walk Fort Kochi’s lanes, the Chinese fishing nets and St. Francis Church. Evening Kathakali performance.'],
+      ['Kochi to Munnar','A scenic climb past Cheeyappara waterfalls into tea country. Evening free among the estates.'],
+      ['Munnar','Eravikulam National Park (seasonal), the tea museum and Mattupetty dam. Optional plantation trail at dawn.'],
+      ['Munnar to Thekkady','Drive to the spice hills. Guided spice plantation walk; optional boat ride on Periyar lake.'],
+      ['Houseboat in Alleppey','Board your private houseboat around noon and cruise the backwaters past paddy fields and village life. Dinner and overnight on board.'],
+      ['Depart from Kochi','Disembark after breakfast and drive to Kochi for your onward journey.']],
+    deps:[{d:'2027-01-16'},{d:'2027-02-13'},{d:'2027-03-13'},{d:'2027-10-09'},{d:'2027-12-25',peak:true}] },
+
+  { id:'rajasthan', region:'india', place:'Rajasthan', title:'Royal Rajasthan Forts', nights:7, price:34900, months:[10,11,12,1,2,3], best:'Oct – Mar', tags:['Family','Group departure'], scene:'desert', seed:37,
+    pal:{ sky:['#F28A3C','#FCD9A0'], sun:'#FFF1C2', sunAt:[100,96,26], l:[['#D9894A','#B86A35'],['#C46A35','#8F4523'],['#7C3A1E','#4E2412']], fort:'#6B2F1A' },
+    blurb:'The pink, blue, golden and white cities in one sweep — Amber, Mehrangarh and the living fort of Jaisalmer, with a night at a desert camp and a slow finish on Udaipur’s lakes.',
+    extraInc:['Desert camp night with camel ride at Sam dunes','Boat ride on Lake Pichola'],
+    days:[
+      ['Arrive in Jaipur','Check in and spend the evening in the Pink City bazaars around Johari and Bapu Bazaar.'],
+      ['Jaipur forts and palaces','Amber Fort in the morning, then Hawa Mahal, City Palace and Jantar Mantar.'],
+      ['Jaipur to Jodhpur','Drive west to the Blue City. Evening by the Clock Tower market.'],
+      ['Mehrangarh, then on to Jaisalmer','Explore Mehrangarh Fort and Jaswant Thada before the drive into the Thar.'],
+      ['Jaisalmer and the dunes','Walk the living Golden Fort and Patwon ki Haveli. Sunset camel ride at Sam dunes, folk music and a camp night.'],
+      ['Jaisalmer to Udaipur','A long, scenic road day with a lunch halt on the way. Evening at leisure.'],
+      ['Udaipur','City Palace, Saheliyon ki Bari and a sunset boat ride on Lake Pichola.'],
+      ['Depart Udaipur','Breakfast and transfer to Udaipur airport or station.']],
+    deps:[{d:'2027-01-09'},{d:'2027-02-06'},{d:'2027-03-06'},{d:'2027-10-23'},{d:'2027-12-24',peak:true}] },
+
+  { id:'kutch', region:'india', place:'Rann of Kutch, Gujarat', title:'Rann Utsav Full-Moon Escape', nights:2, price:14900, months:[11,12,1,2], best:'Nov – Feb', tags:['Family','Group departure'], scene:'salt', seed:41,
+    pal:{ sky:['#0F1640','#3A3F7A'], sun:'#F6F1E1', sunAt:[300,64,20], night:true, l:[['#F4F6FB','#C9D3E6'],['#AEB8D4','#8792B5']] },
+    blurb:'Our home-state favourite: the White Rann glowing under a full moon, Kalo Dungar views and the craft villages of Kutch — an easy long weekend by coach from Ahmedabad.',
+    extraInc:['Return AC coach from Ahmedabad','Tent City stay with all meals and cultural evenings','Rann Utsav entry permits'],
+    days:[
+      ['Ahmedabad to Dhordo','Morning coach from Ahmedabad. Check in to the tent city and head out to the White Rann for sunset.'],
+      ['Kalo Dungar and craft villages','Views from Kalo Dungar, then Bhirandiyara and Hodka for embroidery, leatherwork and mawa sweets. Moonlit evening on the salt flats.'],
+      ['Back to Ahmedabad','Breakfast, a last walk on the Rann and the coach home by evening.']],
+    deps:[{d:'2027-01-08'},{d:'2027-01-22'},{d:'2027-02-05'},{d:'2027-11-12'},{d:'2027-12-24',peak:true}] },
+
+  { id:'spiti', region:'india', place:'Spiti Valley, Himachal', title:'The Spiti Circuit', nights:8, price:32500, months:[6,7,8,9], best:'Jun – Sep', tags:['Adventure','Group departure'], scene:'mountains', seed:53,
+    pal:{ sky:['#5A7FB8','#F1D7B5'], sun:'#FFF1D6', sunAt:[90,90,20], l:[['#A39BB5','#7A7095'],['#B9805E','#80513C'],['#4A3326','#2A1C14']] },
+    blurb:'The full loop through Kinnaur into Spiti — apple orchards, thousand-year-old monasteries, the world’s highest post office and an exit over Kunzum La.',
+    extraInc:['Tempo Traveller with experienced mountain driver','Homestay night in Spiti'],
+    days:[
+      ['Chandigarh to Shimla','Pickup in Chandigarh and an easy drive up to Shimla. Evening on the Mall Road.'],
+      ['Into Kinnaur — Sangla','Follow the Sutlej into Kinnaur and the Baspa valley. Overnight in Sangla.'],
+      ['Chitkul','A morning at Chitkul, the last village on the road near the border. Back to Sangla for a relaxed afternoon.'],
+      ['Kalpa and Nako','Kinner Kailash views at Kalpa, then up to the lake village of Nako.'],
+      ['Tabo to Kaza','Visit Tabo Monastery, founded in 996 CE, then continue to Kaza.'],
+      ['Key, Kibber and Chicham','Key Monastery on its hilltop, Kibber village and the Chicham bridge over the gorge.'],
+      ['Langza, Hikkim, Komic','Fossil hunting at Langza, a postcard from the post office at Hikkim and a homestay evening.'],
+      ['Over Kunzum La to Manali','Cross Kunzum La — a Chandratal detour if roads allow — and descend via the Atal Tunnel to Manali.'],
+      ['Depart from Manali','Breakfast and drop at Manali bus stand or Bhuntar airport.']],
+    deps:[{d:'2027-06-12'},{d:'2027-07-03'},{d:'2027-08-07'},{d:'2027-09-11'}] },
+
+  { id:'andaman', region:'india', place:'Andaman Islands', title:'Andaman Blue', nights:5, price:36900, months:[10,11,12,1,2,3,4,5], best:'Oct – May', tags:['Honeymoon','Family'], scene:'sea', seed:61,
+    pal:{ sky:['#2DA3C7','#BFE9EE'], sun:'#FFF7D6', sunAt:[290,84,20], l:[['#2F7A5A','#1E5541'],['#1C8FA8','#0B4F6C'],['#F2DDB0','#E2C38A']], dark:'#173A2B' },
+    blurb:'History at the Cellular Jail, then island time: Radhanagar’s sunset, snorkelling off Havelock and the quiet coves of Neil.',
+    extraInc:['Inter-island ferry tickets','Light & sound show at Cellular Jail'],
+    days:[
+      ['Arrive in Port Blair','Airport pickup. Afternoon at the Cellular Jail and the evening light & sound show.'],
+      ['Ferry to Havelock (Swaraj Dweep)','Morning ferry across. Sunset at Radhanagar Beach.'],
+      ['Havelock at leisure','Optional snorkelling or a sea walk at Elephant Beach; the rest of the day is yours.'],
+      ['Neil (Shaheed Dweep)','Ferry to Neil. See the natural rock bridge and Laxmanpur beach at sunset.'],
+      ['Back to Port Blair','Return ferry and a visit to Ross Island (Netaji Subhas Chandra Bose Dweep).'],
+      ['Depart Port Blair','Breakfast and airport drop.']],
+    deps:[{d:'2027-01-23'},{d:'2027-02-20'},{d:'2027-03-20'},{d:'2027-10-16'},{d:'2027-12-26',peak:true}] },
+
+  { id:'sikkim', region:'india', place:'Sikkim & Darjeeling', title:'Gangtok to Darjeeling', nights:6, price:29900, months:[3,4,5,10,11], best:'Mar – May, Oct – Nov', tags:['Family','Honeymoon'], scene:'mountains', seed:71,
+    pal:{ sky:['#6FA3B8','#F6E2C3'], sun:'#FFE9C7', sunAt:[310,98,20], l:[['#B8C7DA','#8094B5'],['#3F7A62','#285443'],['#1F3D31','#12261E']] },
+    blurb:'Prayer flags and Kanchenjunga views: a glacial lake above Gangtok, Rumtek Monastery, then the tea gardens and toy train of Darjeeling.',
+    extraInc:['Protected-area permits for Tsomgo Lake','Toy train joyride in Darjeeling'],
+    days:[
+      ['Arrive at Bagdogra, drive to Gangtok','Pickup and a climb along the Teesta into Sikkim. Evening on MG Marg.'],
+      ['Tsomgo Lake','Excursion to Tsomgo Lake and Baba Mandir (Nathula subject to permits and weather).'],
+      ['Gangtok sights','Rumtek Monastery, Enchey Monastery and the ropeway over the city.'],
+      ['Gangtok to Darjeeling','Drive via the river valleys to Darjeeling. Evening at leisure.'],
+      ['Tiger Hill sunrise','Dawn over Kanchenjunga from Tiger Hill, Batasia Loop, a tea estate visit and the toy train joyride.'],
+      ['Darjeeling at leisure','Himalayan Mountaineering Institute and zoo, then a slow afternoon on the Mall with tea and momos.'],
+      ['Depart via Bagdogra','Drive down to Bagdogra for your flight.']],
+    deps:[{d:'2027-03-20'},{d:'2027-04-10'},{d:'2027-05-15',peak:true},{d:'2027-10-16'},{d:'2027-11-06'}] },
+
+  { id:'dubai', region:'intl', place:'Dubai & Abu Dhabi, UAE', title:'Dubai City & Desert', nights:4, price:62900, months:[11,12,1,2,3], best:'Nov – Mar', tags:['Family'], scene:'city', seed:83,
+    pal:{ sky:['#F3A361','#FBE0B5'], sun:'#FFF0C8', sunAt:[110,118,24], l:[['#4A3A5C','#2E2440'],['#E0A15F','#C27A3E'],['#B4652F','#874519']] },
+    blurb:'Old Dubai’s souks by abra, the view from the 124th floor, a desert safari dinner and a day in Abu Dhabi — a short hop from Ahmedabad that suits every generation.',
+    extraInc:['Dhow cruise dinner on Dubai Creek','Desert safari with camp dinner','Burj Khalifa “At the Top” tickets'],
+    days:[
+      ['Arrive in Dubai','Transfer to the hotel. Evening dhow cruise dinner along the Creek.'],
+      ['Old and new Dubai','Al Fahidi, the spice and gold souks and an abra crossing. Evening at Burj Khalifa, 124th floor.'],
+      ['Desert safari','Free morning. Afternoon dune drive, sunset photo stop and dinner at a desert camp.'],
+      ['Abu Dhabi day trip','Sheikh Zayed Grand Mosque and a drive along the Corniche; optional theme-park stop.'],
+      ['Depart Dubai','Breakfast and airport transfer for the flight home.']],
+    deps:[{d:'2027-01-14'},{d:'2027-02-11'},{d:'2027-03-11'},{d:'2027-11-18'},{d:'2027-12-23',peak:true}] },
+
+  { id:'bali', region:'intl', place:'Bali, Indonesia', title:'Bali, Slowly', nights:6, price:68500, months:[4,5,6,7,8,9,10], best:'Apr – Oct', tags:['Honeymoon'], scene:'sea', seed:97,
+    pal:{ sky:['#F08A5D','#FFD3A1'], sun:'#FFE6B0', sunAt:[200,150,28], l:[['#5C3B5E','#3B2742'],['#C8607A','#4D2E57'],['#E8B985','#C78F5C']], dark:'#2B1830' },
+    blurb:'Rice terraces and temple springs in Ubud, a volcano breakfast, the cliffs of Nusa Penida and a Kecak dance as the sun drops at Uluwatu.',
+    extraInc:['Private driver-guide in Bali','Nusa Penida day trip by fast boat','Kecak dance tickets at Uluwatu'],
+    days:[
+      ['Arrive in Denpasar, on to Ubud','Transfer to Ubud and settle in among the paddy fields.'],
+      ['Ubud highlights','Tegallalang rice terraces, Tirta Empul water temple and a coffee plantation.'],
+      ['Kintamani and a slow afternoon','Breakfast with views of Mount Batur, then a free afternoon — a Balinese massage is a good idea.'],
+      ['To the coast via Tanah Lot','Check out and drive south, stopping at Tanah Lot for sunset.'],
+      ['Nusa Penida','Fast boat to Nusa Penida for Kelingking and Broken Beach viewpoints.'],
+      ['Uluwatu','Free day on the beach, then the clifftop temple and Kecak fire dance at sunset.'],
+      ['Depart Bali','Breakfast and airport transfer.']],
+    deps:[{d:'2027-04-15'},{d:'2027-05-13',peak:true},{d:'2027-07-15'},{d:'2027-09-16'},{d:'2027-10-14'}] },
+
+  { id:'thailand', region:'intl', place:'Phuket & Krabi, Thailand', title:'Thai Islands Hopper', nights:5, price:54900, months:[11,12,1,2,3,4], best:'Nov – Apr', tags:['Family','Honeymoon','Group departure'], scene:'sea', seed:103,
+    pal:{ sky:['#1E88B5','#9FE0E3'], sun:'#FFF4CF', sunAt:[90,78,20], l:[['#245C4A','#163A2F'],['#19A5B0','#0B5D78'],['#F5E2B8','#E6C58E']], dark:'#163029' },
+    blurb:'Speedboats to Phi Phi, the old town of Phuket and the limestone bays of Krabi — beach time with just enough exploring.',
+    extraInc:['Phi Phi island tour by speedboat with lunch','Krabi four-island tour'],
+    days:[
+      ['Arrive in Phuket','Transfer to the hotel. Evening at leisure near Patong.'],
+      ['Phi Phi islands','Full-day speedboat tour — Maya Bay viewpoint, snorkelling stops and lunch.'],
+      ['Phuket town','Big Buddha, Chalong temple and the colourful shophouses of Old Phuket Town.'],
+      ['On to Krabi','Drive to Krabi and spend the evening on Ao Nang’s beachfront.'],
+      ['Four-island tour','Longtail boat to Phra Nang cave beach, Chicken Island and Tup Island.'],
+      ['Depart Krabi','Breakfast and transfer to Krabi airport.']],
+    deps:[{d:'2027-01-21'},{d:'2027-02-18'},{d:'2027-03-18'},{d:'2027-11-25'},{d:'2027-12-27',peak:true}] },
+
+  { id:'vietnam', region:'intl', place:'Vietnam', title:'Vietnam, North to South', nights:7, price:74900, months:[2,3,4,10,11,12], best:'Feb – Apr, Oct – Dec', tags:['Adventure','Group departure'], scene:'karst', seed:113,
+    pal:{ sky:['#9CC7C2','#EEF0DA'], sun:'#FFF3D0', sunAt:[300,86,20], l:[['#7FA79E','#5D867E'],['#2F5A4E','#1C3B33'],['#4F8F8A','#2A5C5E']], boat:'#7A2E1F' },
+    blurb:'Hanoi’s Old Quarter, a night on Ha Long Bay, lantern-lit Hoi An and the energy of Ho Chi Minh City — with internal flights so you’re not stuck on the road.',
+    extraInc:['Overnight Ha Long Bay cruise with meals','Internal flights within Vietnam','Vegetarian meals arranged on request'],
+    days:[
+      ['Arrive in Hanoi','Transfer and an evening walk around Hoan Kiem Lake; water puppet show.'],
+      ['Ha Long Bay cruise','Drive to Ha Long and board an overnight cruise among the limestone karsts; kayaking stop.'],
+      ['Ha Long to Hoi An','Tai chi on deck, back to Hanoi and a flight to Da Nang, then on to Hoi An.'],
+      ['Hoi An','Ancient Town walk, a basket-boat ride and the lantern-lit riverfront in the evening.'],
+      ['Ba Na Hills','Cable car to Ba Na Hills and the Golden Bridge held up by giant stone hands.'],
+      ['Fly to Ho Chi Minh City','City tour — the Post Office, Notre-Dame Cathedral exterior and Ben Thanh market.'],
+      ['Cu Chi tunnels and Mekong','Morning at the Cu Chi tunnels, afternoon boat ride in the Mekong Delta.'],
+      ['Depart Ho Chi Minh City','Breakfast and airport transfer.']],
+    deps:[{d:'2027-02-25'},{d:'2027-03-25'},{d:'2027-04-22'},{d:'2027-10-14'},{d:'2027-11-11'}] },
+
+  { id:'switzerland', region:'intl', place:'Switzerland', title:'Swiss Alps by Rail', nights:7, price:189000, months:[5,6,7,8,9], best:'May – Sep', tags:['Honeymoon','Family'], scene:'alpine', seed:127,
+    pal:{ sky:['#7FB4D9','#EAF3F7'], sun:'#FFF6DC', sunAt:[90,70,18], l:[['#9AAFC9','#6E86A8'],['#4F7A5E','#2F5040'],['#2C6E8A','#173F55'],['#1E3A2C','#0F2018']] },
+    blurb:'Lucerne, Interlaken and Zermatt connected by panoramic trains — Titlis, the Jungfraujoch and a first look at the Matterhorn, with Indian meals arranged on most evenings.',
+    extraInc:['Swiss Travel Pass for the trip duration','Jungfraujoch and Mt Titlis excursions','Indian dinners on five evenings'],
+    days:[
+      ['Arrive in Zurich, on to Lucerne','Train to Lucerne. Evening walk across the Chapel Bridge.'],
+      ['Mount Titlis','Rotair revolving cable car, the glacier cave and the cliff walk.'],
+      ['Lucerne to Interlaken','Scenic Luzern–Interlaken Express over the Brünig Pass. Evening at leisure.'],
+      ['Jungfraujoch','The railway to the “Top of Europe” — Sphinx terrace, Ice Palace and Aletsch glacier views.'],
+      ['Interlaken free day','Choose Grindelwald First, a Lake Brienz cruise or simply a long lunch.'],
+      ['Interlaken to Zermatt','Rail to car-free Zermatt. Gornergrat railway for Matterhorn views.'],
+      ['Zermatt to Zurich','Morning in Zermatt, then the train to Zurich; evening on Bahnhofstrasse.'],
+      ['Depart Zurich','Breakfast and the short train to Zurich airport.']],
+    deps:[{d:'2027-05-20',peak:true},{d:'2027-06-03',peak:true},{d:'2027-07-08'},{d:'2027-08-12'},{d:'2027-09-09'}] }
+];
+
+/* ---------- SVG posters ---------- */
+let pn = 0;
+function rng(seed) { let s = seed * 9301 + 49297; return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
+const n1 = v => v.toFixed(1);
+function peaks(r, base, amp, n) {
+  const pts = [[-10, base]]; const step = 420 / n;
+  for (let i = 0; i < n; i++) {
+    const x = -10 + i * step + step * (.3 + r() * .4);
+    pts.push([x, base - amp * (.55 + r() * .45)]);
+    pts.push([x + step * (.25 + r() * .2), base - amp * (r() * .3)]);
+  }
+  pts.push([410, base]); return pts;
+}
+const dPoly = pts => `M-10 270 L${pts.map(p => n1(p[0]) + ' ' + n1(p[1])).join(' L')} L410 270Z`;
+function dSmooth(pts) {
+  let d = `M-10 270 L${n1(pts[0][0])} ${n1(pts[0][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1]; d += ` Q${n1(x0)} ${n1(y0)} ${n1((x0 + x1) / 2)} ${n1((y0 + y1) / 2)}`; }
+  const l = pts[pts.length - 1]; return d + ` L${n1(l[0])} ${n1(l[1])} L410 270Z`;
+}
+const wave = (r, base, amp, n) => Array.from({ length: n + 1 }, (_, i) => [-10 + i * (420 / n), base - amp * r()]);
+const caps = (pts, col) => pts.filter((p, i) => i % 2 === 1 && i < pts.length - 1).map(([x, y]) => `<path d="M${n1(x)} ${n1(y - 1)} L${n1(x - 16)} ${n1(y + 20)} L${n1(x - 7)} ${n1(y + 14)} L${n1(x)} ${n1(y + 21)} L${n1(x + 7)} ${n1(y + 13)} L${n1(x + 17)} ${n1(y + 20)}Z" fill="${col}"/>`).join('');
+function palm(x, y, h, lean, col, w = 4) {
+  const tx = x + lean, ty = y - h;
+  let s = `<path d="M${x} ${y} Q${x + lean * .2} ${y - h * .6} ${tx} ${ty}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  [[-30, 4], [-22, -12], [2, -18], [24, -10], [30, 6], [-12, 10]].forEach(([dx, dy]) => {
+    s += `<path d="M${n1(tx)} ${n1(ty)} q${dx * .5} ${dy - 8} ${dx} ${dy + 6}" stroke="${col}" stroke-width="${w * .8}" fill="none" stroke-linecap="round"/>`;
+  });
+  return s;
+}
+const SCENES = {
+  mountains(r, F, c, u) {
+    const a = peaks(r, 150, 95, 4), b = peaks(r, 190, 70, 5), d = wave(r, 232, 26, 6);
+    const da = dPoly(a);
+    return `<clipPath id="${u}c"><path d="${da}"/></clipPath><path d="${da}" fill="${F(0)}"/><g clip-path="url(#${u}c)" opacity=".9">${caps(a, '#F4F1F6')}</g>
+      <path d="${dPoly(b)}" fill="${F(1)}"/><path d="${dSmooth(d)}" fill="${F(2)}"/>`;
+  },
+  alpine(r, F, c, u) {
+    const a = peaks(r, 160, 110, 3), b = peaks(r, 200, 60, 5);
+    const da = dPoly(a), db = dPoly(b);
+    let trees = '';
+    for (let x = -6; x < 410; x += 9 + r() * 10) { const h = 16 + r() * 22, y = 248 + r() * 6; trees += `<path d="M${n1(x)} ${n1(y - h)} L${n1(x - h * .28)} ${n1(y)} L${n1(x + h * .28)} ${n1(y)}Z"/>`; }
+    return `<clipPath id="${u}c"><path d="${da}"/></clipPath><path d="${da}" fill="${F(0)}"/><g clip-path="url(#${u}c)">${caps(a, '#FFFFFF')}</g>
+      <path d="${db}" fill="${F(1)}"/>
+      <rect x="0" y="200" width="400" height="60" fill="${F(2)}"/>
+      <clipPath id="${u}w"><rect x="0" y="200" width="400" height="60"/></clipPath>
+      <g clip-path="url(#${u}w)" opacity=".28"><path d="${db}" fill="${F(1)}" transform="translate(0 400) scale(1 -1)"/></g>
+      <g fill="#fff" opacity=".35"><rect x="120" y="214" width="60" height="1.5"/><rect x="220" y="224" width="40" height="1.5"/><rect x="60" y="232" width="30" height="1.5"/></g>
+      <g fill="${F(3)}">${trees}</g><rect y="252" width="400" height="10" fill="${F(3)}"/>`;
+  },
+  sea(r, F, c, u) {
+    const [sx] = c.sunAt;
+    let refl = ''; for (let i = 0; i < 9; i++) { const w = 46 - i * 4.5 + r() * 8; refl += `<rect x="${n1(sx - w / 2 + (r() - .5) * 8)}" y="${184 + i * 7}" width="${n1(w)}" height="2" rx="1" fill="${c.sun}" opacity="${n1(.7 - i * .06)}"/>`; }
+    return `<path d="M150 182 Q190 136 236 158 Q262 140 292 160 Q320 170 340 182Z" fill="${F(0)}"/>
+      <path d="M-10 186 Q30 168 70 176 Q90 170 110 186Z" fill="${F(0)}" opacity=".8"/>
+      <rect x="0" y="180" width="400" height="80" fill="${F(1)}"/>${refl}
+      <path d="M-10 270 L-10 226 Q90 212 170 236 Q220 252 250 270Z" fill="${F(2)}"/>
+      ${palm(48, 238, 92, 34, c.dark, 5)}${palm(86, 242, 64, 20, c.dark, 4)}
+      <path d="M300 214 l26 0 l-4 6 l-20 0z M314 214 l0 -24 l12 22z" fill="${c.dark}" opacity=".7"/>`;
+  },
+  backwater(r, F, c, u) {
+    const t = wave(r, 172, 16, 16);
+    let refl = ''; for (let i = 0; i < 6; i++) refl += `<rect x="${n1(r() * 360)}" y="${200 + i * 9}" width="${n1(20 + r() * 50)}" height="1.6" fill="#fff" opacity=".3"/>`;
+    return `<path d="${dSmooth(t)}" fill="${F(0)}"/>
+      ${palm(160, 182, 46, -10, c.dark, 3)}${palm(210, 182, 56, 12, c.dark, 3)}${palm(250, 182, 40, -6, c.dark, 3)}
+      <rect x="0" y="182" width="400" height="80" fill="${F(2)}"/>${refl}
+      <g fill="${c.dark}"><path d="M178 214 L272 214 Q268 226 252 228 L196 228 Q182 226 178 214Z"/><path d="M188 214 Q190 196 214 194 L238 194 Q262 196 264 214Z" opacity=".9"/><rect x="200" y="202" width="5" height="8" fill="#F6C66B"/><rect x="214" y="202" width="5" height="8" fill="#F6C66B"/><rect x="228" y="202" width="5" height="8" fill="#F6C66B"/></g>
+      <path d="M-10 270 L-10 196 Q40 190 70 210 Q100 236 120 270Z" fill="${F(1)}"/>
+      ${palm(30, 214, 110, 40, c.dark, 5)}${palm(70, 226, 80, 26, c.dark, 4)}
+      <path d="M410 270 L410 200 Q370 196 350 220 Q336 244 330 270Z" fill="${F(1)}"/>${palm(380, 220, 96, -36, c.dark, 5)}`;
+  },
+  desert(r, F, c, u) {
+    const d1 = wave(r, 196, 26, 4); d1[2][1] = 170; d1[3][1] = 172;
+    const fx = 210, fy = 168, k = c.fort;
+    let cren = ''; for (let x = fx - 4; x < fx + 120; x += 8) cren += `<rect x="${x}" y="${fy - 38}" width="5" height="6"/>`;
+    const fort = `<g fill="${k}"><rect x="${fx}" y="${fy - 32}" width="116" height="34"/>${cren}
+      <rect x="${fx - 8}" y="${fy - 52}" width="20" height="54"/><rect x="${fx + 50}" y="${fy - 62}" width="22" height="64"/><rect x="${fx + 104}" y="${fy - 50}" width="20" height="52"/>
+      <path d="M${fx - 10} ${fy - 52} L${fx + 2} ${fy - 64} L${fx + 14} ${fy - 52}Z M${fx + 48} ${fy - 62} Q${fx + 61} ${fy - 82} ${fx + 74} ${fy - 62}Z M${fx + 102} ${fy - 50} L${fx + 114} ${fy - 62} L${fx + 126} ${fy - 50}Z"/>
+      <g fill="#F6C66B" opacity=".85"><rect x="${fx + 24}" y="${fy - 22}" width="4" height="7"/><rect x="${fx + 36}" y="${fy - 22}" width="4" height="7"/><rect x="${fx + 58}" y="${fy - 44}" width="5" height="9"/><rect x="${fx + 86}" y="${fy - 22}" width="4" height="7"/></g></g>`;
+    const camels = `<g fill="${k}" opacity=".85"><path d="M60 214 q4 -10 10 -6 q4 -8 10 0 q6 -2 6 -8 l3 0 l0 10 l-3 0 l0 10 l-2 0 l0 -8 l-14 0 l0 8 l-2 0 l0 -8 q-6 0 -8 2z"/><path d="M92 216 q4 -9 9 -5 q4 -7 9 0 q5 -2 5 -7 l3 0 l0 9 l-3 0 l0 9 l-2 0 l0 -7 l-12 0 l0 7 l-2 0 l0 -7 q-5 0 -7 1z"/></g>`;
+    return `<path d="${dSmooth(d1)}" fill="${F(0)}"/>${fort}<path d="${dSmooth(wave(r, 228, 28, 3))}" fill="${F(1)}"/>${camels}<path d="${dSmooth(wave(r, 252, 18, 3))}" fill="${F(2)}"/>`;
+  },
+  salt(r, F, c, u) {
+    let cracks = '';
+    for (let i = 0; i < 14; i++) { const x = r() * 400, y = 196 + r() * 60, w = 20 + r() * 40; cracks += `<path d="M${n1(x)} ${n1(y)} l${n1(w * .3)} ${n1(-3)} l${n1(w * .4)} ${n1(4)} l${n1(w * .3)} ${n1(-2)}" stroke="#9AA6C6" stroke-width="1" fill="none" opacity=".6"/>`; }
+    let tents = '';
+    [[60, 186], [78, 186], [96, 186], [114, 186], [330, 188], [346, 188]].forEach(([x, y]) => { tents += `<path d="M${x} ${y} l7 -10 l7 10z" fill="#2A2F5E"/><circle cx="${x + 7}" cy="${y - 2}" r="1.6" fill="#F6C66B"/>`; });
+    return `<path d="M-10 190 Q120 180 220 186 T410 184 L410 196 L-10 196Z" fill="${F(1)}" opacity=".7"/>
+      <rect x="0" y="188" width="400" height="74" fill="${F(0)}"/>${cracks}${tents}
+      <ellipse cx="${c.sunAt[0]}" cy="226" rx="40" ry="5" fill="#fff" opacity=".6"/>`;
+  },
+  city(r, F, c, u) {
+    let b = ''; let x = -4;
+    while (x < 404) { const w = 12 + r() * 18, h = 26 + r() * 70; if (!(x > 236 && x < 266)) b += `<rect x="${n1(x)}" y="${n1(204 - h)}" width="${n1(w)}" height="${n1(h + 2)}"/>`; x += w + 1 + r() * 3; }
+    const tower = `<path d="M240 206 L244 110 L247 70 L249 30 L251 70 L254 110 L258 206Z"/>`;
+    const sail = `<path d="M318 206 Q322 140 338 120 L340 206Z"/>`;
+    return `<g fill="${F(0)}">${b}${tower}${sail}</g><rect y="203" width="400" height="6" fill="${F(0)}"/>
+      <path d="${dSmooth(wave(r, 228, 22, 4))}" fill="${F(1)}"/><path d="${dSmooth(wave(r, 250, 14, 3))}" fill="${F(2)}"/>`;
+  },
+  karst(r, F, c, u) {
+    const pillar = (x, w, top, base) => `M${n1(x)} ${base} C${n1(x - 4)} ${n1(top + 30)} ${n1(x + w * .15)} ${n1(top)} ${n1(x + w * .5)} ${n1(top)} C${n1(x + w * .85)} ${n1(top)} ${n1(x + w + 4)} ${n1(top + 30)} ${n1(x + w)} ${base}Z`;
+    let back = '', front = '';
+    for (let i = 0; i < 7; i++) back += `<path d="${pillar(-20 + i * 64 + r() * 20, 34 + r() * 26, 110 + r() * 40, 192)}"/>`;
+    [[-10, 70, 92], [70, 46, 128], [262, 60, 100], [340, 70, 82]].forEach(([x, w, t]) => front += `<path d="${pillar(x, w, t, 196)}"/>`);
+    return `<g fill="${F(0)}">${back}</g><g fill="${F(1)}">${front}</g><rect y="190" width="400" height="72" fill="${F(2)}"/>
+      <g opacity=".3" fill="#fff"><rect x="40" y="210" width="60" height="1.5"/><rect x="200" y="224" width="80" height="1.5"/><rect x="120" y="240" width="40" height="1.5"/></g>
+      <g fill="${c.boat}"><path d="M160 232 L222 232 Q216 242 204 242 L176 242 Q166 240 160 232Z"/><path d="M178 230 Q172 206 180 186 L196 230Z M200 230 Q196 210 204 196 L214 230Z" opacity=".92"/></g>`;
+  }
+};
+function poster(p, cls = '') {
+  const u = 'p' + (++pn), c = p.pal, r = rng(p.seed);
+  const g = (id, a, b) => `<linearGradient id="${u}${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  let defs = g('s', c.sky[0], c.sky[1]) +
+    `<radialGradient id="${u}h"><stop offset="0" stop-color="${c.sun}" stop-opacity=".8"/><stop offset="1" stop-color="${c.sun}" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="${u}v" cx=".5" cy=".42" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>`;
+  c.l.forEach((l, i) => { defs += g('l' + i, l[0], l[1]); });
+  const F = i => `url(#${u}l${i})`;
+  let body = `<rect width="400" height="260" fill="url(#${u}s)"/>`;
+  if (c.night) for (let i = 0; i < 46; i++) body += `<circle cx="${n1(r() * 400)}" cy="${n1(r() * 170)}" r="${(r() * 1.1 + .3).toFixed(2)}" fill="#fff" opacity="${(r() * .6 + .3).toFixed(2)}"/>`;
+  const [sx, sy, sr] = c.sunAt;
+  body += `<circle cx="${sx}" cy="${sy}" r="${sr * 3.4}" fill="url(#${u}h)"/><circle cx="${sx}" cy="${sy}" r="${sr}" fill="${c.sun}"/>`;
+  if (!c.night) body += `<g fill="#fff" opacity=".35"><ellipse cx="${n1(60 + r() * 80)}" cy="${n1(46 + r() * 20)}" rx="34" ry="5"/><ellipse cx="${n1(200 + r() * 120)}" cy="${n1(34 + r() * 30)}" rx="26" ry="4"/></g>`;
+  body += SCENES[p.scene](r, F, c, u);
+  body += `<rect width="400" height="260" fill="url(#${u}v)"/>`;
+  return `<svg class="poster ${cls}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated poster of ${esc(p.place)}" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${body}</svg>`;
+}
+
+/* ---------- State ---------- */
+const state = { region: 'all', tag: 'all', month: '', dur: '', budget: '', sort: 'rec' };
+let wish = new Set(store.get('pj-wish', []));
+let reqs = store.get('pj-requests', []);
+if (!Array.isArray(reqs)) reqs = [];
+const TAGS = ['all', 'Family', 'Honeymoon', 'Adventure', 'Group departure', 'saved'];
+const DUR_LABEL = { short: 'Up to 4 nights', mid: '5–7 nights', long: '8+ nights' };
+const BUD_LABEL = { 'u30': 'Under ₹30k', '30-60': '₹30k–₹60k', '60-100': '₹60k–₹1L', '100+': 'Above ₹1L' };
+const durOk = (n, d) => d === 'short' ? n <= 4 : d === 'mid' ? n >= 5 && n <= 7 : n >= 8;
+const budOk = (p, b) => b === 'u30' ? p < 30000 : b === '30-60' ? p >= 30000 && p <= 60000 : b === '60-100' ? p > 60000 && p <= 100000 : p > 100000;
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
+
+/* ---------- Header / nav ---------- */
+const header = $('.site-header'), burger = $('#burger'), nav = $('#nav');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+function setMenu(open) { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!modal.hidden) { closeModal(); return; } if (nav.classList.contains('open')) { setMenu(false); burger.focus(); } });
+window.addEventListener('resize', () => { if (window.innerWidth > 960) setMenu(false); });
+
+/* ---------- Selects ---------- */
+['#f-month', '#p-month'].forEach(sel => { const s = $(sel); MONTHS.forEach((m, i) => s.insertAdjacentHTML('beforeend', `<option value="${i + 1}">${m}</option>`)); });
+
+/* ---------- Packages ---------- */
+const grid = $('#grid'), chipsEl = $('#chips');
+chipsEl.innerHTML = TAGS.map(t => `<button class="chip" type="button" data-tag="${t}" aria-pressed="${t === 'all'}">${t === 'all' ? 'All styles' : t === 'saved' ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-heart"/></svg>Saved <span id="wish-count">(0)</span>' : t}</button>`).join('');
+
+function filtered() {
+  const list = PKGS.filter(p =>
+    (state.region === 'all' || p.region === state.region) &&
+    (state.tag === 'all' || (state.tag === 'saved' ? wish.has(p.id) : p.tags.includes(state.tag))) &&
+    (!state.month || p.months.includes(+state.month)) &&
+    (!state.dur || durOk(p.nights, state.dur)) &&
+    (!state.budget || budOk(p.price, state.budget)));
+  const s = state.sort;
+  if (s === 'price-asc') list.sort((a, b) => a.price - b.price);
+  else if (s === 'price-desc') list.sort((a, b) => b.price - a.price);
+  else if (s === 'dur-asc') list.sort((a, b) => a.nights - b.nights || a.price - b.price);
+  else if (s === 'dur-desc') list.sort((a, b) => b.nights - a.nights || a.price - b.price);
+  return list;
+}
+function card(p, i) {
+  const saved = wish.has(p.id);
+  return `<article class="card" style="--i:${i}">
+    <div class="card-art">${poster(p)}
+      <span class="card-region">${p.region === 'india' ? 'India' : 'International'}</span>
+      <span class="card-nights">${p.nights} nights · ${p.nights + 1} days</span>
+      <button class="heart" type="button" data-wish="${p.id}" aria-pressed="${saved}" aria-label="Save ${esc(p.title)} to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
+    </div>
+    <div class="card-body">
+      <p class="card-place">${esc(p.place)}</p>
+      <h3 class="card-title">${esc(p.title)}</h3>
+      <p class="card-meta"><span><svg aria-hidden="true"><use href="#i-moon"/></svg>${p.nights}N / ${p.nights + 1}D</span><span><svg aria-hidden="true"><use href="#i-cal"/></svg>Best ${p.best}</span></p>
+      <ul class="tags" aria-label="Trip style">${p.tags.map(t => `<li class="${t === 'Group departure' ? 't-group' : ''}">${t}</li>`).join('')}</ul>
+      <div class="card-foot">
+        <p class="price"><small>From, per person</small>${fmt(p.price)}</p>
+        <button class="btn btn-sm" type="button" data-open="${p.id}" aria-label="View trip: ${esc(p.title)}">View trip</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderTokens() {
+  const t = [];
+  if (state.month) t.push(['month', MONTHS[state.month - 1]]);
+  if (state.dur) t.push(['dur', DUR_LABEL[state.dur]]);
+  if (state.budget) t.push(['budget', BUD_LABEL[state.budget]]);
+  const any = t.length || state.region !== 'all' || state.tag !== 'all';
+  $('#active-filters').innerHTML = t.map(([k, l]) => `<button type="button" class="token" data-clear="${k}" aria-label="Remove filter ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join('') +
+    (any ? `<button type="button" class="linkbtn" data-clear="all">Clear all</button>` : '');
+}
+function render() {
+  const list = filtered();
+
+  grid.innerHTML = list.map(card).join('');
+  $('#empty').hidden = list.length > 0;
+  grid.hidden = list.length === 0;
+  $('#result-count').innerHTML = `Showing <strong>${list.length}</strong> of ${PKGS.length} trips`;
+  $$('[data-region]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.region === state.region)));
+  $$('[data-tag]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tag === state.tag)));
+  $('#sort').value = state.sort;
+  const wc = $('#wish-count'); if (wc) wc.textContent = `(${wish.size})`;
+  renderTokens();
+}
+function syncFinder() { $('#f-region').value = state.region; $('#f-month').value = state.month; $('#f-dur').value = state.dur; $('#f-budget').value = state.budget; }
+function clearAll() { Object.assign(state, { region: 'all', tag: 'all', month: '', dur: '', budget: '' }); syncFinder(); render(); }
+
+$$('[data-region]').forEach(b => b.addEventListener('click', () => { state.region = b.dataset.region; syncFinder(); render(); }));
+chipsEl.addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (!b) return; state.tag = b.dataset.tag; render(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
+$('#active-filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-clear]'); if (!b) return;
+  const k = b.dataset.clear;
+  if (k === 'all') clearAll(); else { state[k] = ''; syncFinder(); render(); }
+  $('#result-count').focus({ preventScroll: true });
+});
+$('#empty-clear').addEventListener('click', clearAll);
+$('#finder').addEventListener('submit', e => {
+  e.preventDefault();
+  state.region = $('#f-region').value; state.month = $('#f-month').value; state.dur = $('#f-dur').value; state.budget = $('#f-budget').value;
+  state.tag = 'all';
+  render();
+  scrollToEl($('#packages'));
+  setTimeout(() => $('#result-count').focus({ preventScroll: true }), reduceMotion ? 0 : 500);
+});
+$$('[data-quick]').forEach(a => a.addEventListener('click', () => {
+  const q = a.dataset.quick; clearAll();
+  if (q === 'india' || q === 'intl') state.region = q; else state.tag = q;
+  syncFinder(); render();
+}));
+
+function toggleWish(id) {
+  const p = PKGS.find(x => x.id === id); if (!p) return;
+  if (wish.has(id)) { wish.delete(id); toast(`Removed ${p.title} from your wishlist`); } else { wish.add(id); toast(`Saved ${p.title} to your wishlist`); }
+  store.set('pj-wish', [...wish]);
+  $$(`[data-wish="${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(wish.has(id))));
+  const wc = $('#wish-count'); if (wc) wc.textContent = `(${wish.size})`;
+  if (state.tag === 'saved') render();
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-wish]'); if (w) { toggleWish(w.dataset.wish); return; }
+  const o = e.target.closest('[data-open]'); if (o) openPkg(o.dataset.open, o);
+});
+
+/* ---------- Trip requests ---------- */
+function renderReqs() {
+  const wrap = $('#req-wrap'), badge = $('#req-badge');
+  badge.textContent = reqs.length; badge.dataset.zero = String(reqs.length === 0);
+  badge.setAttribute('aria-label', `${reqs.length} trip request${reqs.length === 1 ? '' : 's'}`);
+  if (!reqs.length) { wrap.innerHTML = `<p class="req-empty">No trip requests yet. Open any trip, price it for your group and send a request — it will appear here.</p>`; return; }
+  wrap.innerHTML = `<div class="req-list">${reqs.map(q => `<article class="req">
+      <div class="req-top"><span class="req-ref">${esc(q.ref)}</span><span class="demo">Demo request</span></div>
+      <h3>${esc(q.title)}</h3>
+      <p>${q.kind === 'custom' ? esc(q.dateText) : 'Departs ' + esc(fmtDate(q.date))} · ${esc(q.party)}</p>
+      <p>${q.total ? 'Estimated total ' + fmt(q.total) + ' incl. GST' : esc(q.budget || '')}</p>
+      <p>Requested ${esc(new Date(q.created).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }))} by ${esc(q.name)}</p>
+      <button type="button" data-remove="${esc(q.ref)}">Remove</button>
+    </article>`).join('')}</div>
+    <p style="margin-top:18px"><button class="btn btn-ghost btn-sm" type="button" id="req-clear">Clear all requests</button></p>`;
+}
+$('#req-wrap').addEventListener('click', e => {
+  const r = e.target.closest('[data-remove]');
+  if (r) { reqs = reqs.filter(q => q.ref !== r.dataset.remove); store.set('pj-requests', reqs); renderReqs(); toast('Request removed'); return; }
+  if (e.target.closest('#req-clear')) { reqs = []; store.set('pj-requests', reqs); renderReqs(); toast('All requests cleared'); }
+});
+function addReq(q) { reqs.unshift(q); store.set('pj-requests', reqs); renderReqs(); }
+
+/* ---------- Validation ---------- */
+const MOBILE_RE = /^[6-9]\d{9}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function setErr(input, errEl, msg) { errEl.textContent = msg || ''; input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; }
+function cleanMobile(v) { return v.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); }
+
+/* ---------- Modal ---------- */
+const modal = $('#modal'), mBody = $('#modal-body'), mPanel = $('.modal-panel');
+let lastFocus = null, cur = null, cs = null;
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+function openPkg(id, opener) {
+  const p = PKGS.find(x => x.id === id); if (!p) return;
+  cur = p; lastFocus = opener || document.activeElement;
+  const firstDep = p.deps[0].d;
+  cs = { adults: 2, kids: 0, ages: [], rooms: 1, roomsTouched: false, dep: firstDep, ins: false, tr: false };
+  const intl = p.region === 'intl';
+  const inc = [...INC[p.region], ...(p.extraInc || [])], exc = EXC[p.region];
+  const insRate = intl ? 1200 : 450, trRate = intl ? 4000 : 2500;
+  cs.insRate = insRate; cs.trRate = trRate;
+  mBody.innerHTML = `
+    <div class="m-hero">${poster(p)}
+      <div class="m-hero-text"><p>${esc(p.place)} · ${p.region === 'india' ? 'India' : 'International'}</p><h2 id="m-title">${esc(p.title)}</h2>
+      <ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    </div>
+    <div class="m-grid">
+      <div class="m-main">
+        <p class="m-lead">${esc(p.blurb)}</p>
+        <div class="m-facts"><div><b>Duration</b><span>${p.nights} nights / ${p.nights + 1} days</span></div><div><b>Best time</b><span>${p.best}</span></div><div><b>From</b><span>${fmt(p.price)} pp</span></div></div>
+        <div>
+          <h3>Day by day</h3>
+          <div class="itin-actions"><button type="button" class="linkbtn" id="itin-all">Expand all days</button></div>
+          <div class="acc itin">${p.days.map((d, i) => `<div class="acc-item"><h4 style="margin:0"><button class="acc-btn" type="button" aria-expanded="${i === 0}" aria-controls="it-${i}" id="itb-${i}"><span><span class="day">Day ${i + 1}</span>${esc(d[0])}</span><span class="pm" aria-hidden="true"></span></button></h4><div class="acc-panel" id="it-${i}" role="region" aria-labelledby="itb-${i}" ${i === 0 ? '' : 'hidden'}><p>${esc(d[1])}</p></div></div>`).join('')}</div>
+        </div>
+        <div class="incexc">
+          <div><h3>Included</h3><ul>${inc.map(x => `<li><svg class="ic-ok" aria-hidden="true"><use href="#i-check"/></svg>${esc(x)}</li>`).join('')}</ul></div>
+          <div><h3>Not included</h3><ul>${exc.map(x => `<li><svg class="ic-no" aria-hidden="true"><use href="#i-x"/></svg>${esc(x)}</li>`).join('')}</ul></div>
+        </div>
+        ${intl ? `<div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><p><b>Visa help included.</b> We share a checklist for Indian passport holders and review your documents before submission. Visa fees are extra and approval rests with the embassy.</p></div>` : ''}
+        <div>
+          <h3>Fixed group departures</h3>
+          <p class="hint" style="margin:-6px 0 12px">Pick a date to price it. Private departures on other dates are available on request.</p>
+          <ul class="deps">${p.deps.map(d => `<li><button type="button" class="dep" data-dep="${d.d}" aria-pressed="${d.d === firstDep}"><b>${fmtDate(d.d)}</b><small>${fmtDay(d.d)}${d.peak ? ' · <span class="peak">Peak +10%</span>' : ' · Regular fare'}</small></button></li>`).join('')}</ul>
+        </div>
+      </div>
+      <aside class="m-side" aria-label="Price and booking">
+        <form class="panel" id="calc" novalidate>
+          <h3 style="margin:0">Price your trip</h3>
+          <div class="field"><label for="c-dep">Departure date</label>
+            <select class="input" id="c-dep">${p.deps.map(d => `<option value="${d.d}">${fmtDate(d.d)}${d.peak ? ' (peak)' : ''}</option>`).join('')}</select></div>
+          <div class="row2">
+            <div class="field"><label for="c-adults">Adults</label><div class="stepper"><button type="button" data-cs="adults" data-d="-1" aria-label="Fewer adults">−</button><input id="c-adults" type="number" min="1" max="12" value="2" inputmode="numeric"><button type="button" data-cs="adults" data-d="1" aria-label="More adults">+</button></div></div>
+            <div class="field"><label for="c-kids">Children</label><div class="stepper"><button type="button" data-cs="kids" data-d="-1" aria-label="Fewer children">−</button><input id="c-kids" type="number" min="0" max="6" value="0" inputmode="numeric"><button type="button" data-cs="kids" data-d="1" aria-label="More children">+</button></div></div>
+          </div>
+          <div class="ages" id="c-ages"></div>
+          <p class="hint">Children: under 5 travel free (sharing parents’ bed), 5–11 at 60% of the adult fare, 12+ at the adult fare.</p>
+          <div class="field"><label for="c-rooms">Rooms</label><div class="stepper"><button type="button" data-cs="rooms" data-d="-1" aria-label="Fewer rooms">−</button><input id="c-rooms" type="number" min="1" max="12" value="1" inputmode="numeric"><button type="button" data-cs="rooms" data-d="1" aria-label="More rooms">+</button></div><p class="hint" id="c-rooms-hint" aria-live="polite"></p></div>
+          <fieldset class="addons"><legend class="lbl">Optional add-ons</legend>
+            <label class="check"><input type="checkbox" id="c-ins"><span>Travel insurance</span><em>${fmt(insRate)} / traveller</em></label>
+            <label class="check"><input type="checkbox" id="c-tr"><span>Private airport transfers</span><em>${fmt(trRate)} / booking</em></label>
+          </fieldset>
+          <dl class="breakdown" id="c-break"></dl>
+          <div class="total" aria-live="polite"><span>Estimated total</span><strong id="c-total">—</strong></div>
+        </form>
+        <div id="book"></div>
+      </aside>
+    </div>`;
+  renderBook();
+  calc();
+  modal.hidden = false;
+  document.body.classList.add('lock');
+  mBody.scrollTop = 0;
+  setTimeout(() => $('.modal-close', modal).focus(), 30);
+}
+function closeModal() {
+  if (modal.hidden) return;
+  modal.hidden = true; document.body.classList.remove('lock');
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+modal.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+  if (e.key !== 'Tab') return;
+  const f = $$(FOCUSABLE, mPanel).filter(el => !el.closest('[hidden]') && el.getClientRects().length);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !mPanel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/* accordion (shared) */
+function toggleAcc(btn, force) {
+  const open = force !== undefined ? force : btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', String(open));
+  const panel = document.getElementById(btn.getAttribute('aria-controls'));
+  if (panel) panel.hidden = !open;
+}
+mBody.addEventListener('click', e => {
+  const acc = e.target.closest('.acc-btn'); if (acc) { toggleAcc(acc); return; }
+  if (e.target.closest('#itin-all')) {
+    const btns = $$('.itin .acc-btn', mBody); const allOpen = btns.every(b => b.getAttribute('aria-expanded') === 'true');
+    btns.forEach(b => toggleAcc(b, !allOpen)); e.target.textContent = allOpen ? 'Expand all days' : 'Collapse all days'; return;
+  }
+  const dep = e.target.closest('[data-dep]');
+  if (dep) { cs.dep = dep.dataset.dep; $('#c-dep').value = cs.dep; calc(); toast('Departure ' + fmtDate(cs.dep) + ' selected'); return; }
+  const st = e.target.closest('[data-cs]');
+  if (st) {
+    const k = st.dataset.cs, d = +st.dataset.d;
+    if (k === 'rooms') cs.roomsTouched = true;
+    cs[k] = (cs[k] || 0) + d; calc();
+  }
+});
+mBody.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'c-adults') { cs.adults = parseInt(t.value, 10) || 1; calc(false); }
+  else if (t.id === 'c-kids') { cs.kids = parseInt(t.value, 10) || 0; calc(false); }
+  else if (t.id === 'c-rooms') { cs.roomsTouched = true; cs.rooms = parseInt(t.value, 10) || 1; calc(false); }
+});
+mBody.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'c-dep') { cs.dep = t.value; calc(); }
+  else if (t.id === 'c-ins') { cs.ins = t.checked; calc(); }
+  else if (t.id === 'c-tr') { cs.tr = t.checked; calc(); }
+  else if (t.matches('[data-age]')) { cs.ages[+t.dataset.age] = +t.value; calc(); }
+  else if (['c-adults', 'c-kids', 'c-rooms'].includes(t.id)) calc();
+});
+
+function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+let lastCalc = null;
+function calc(writeInputs = true) {
+  const p = cur; if (!p) return;
+  cs.adults = clamp(cs.adults, 1, 12); cs.kids = clamp(cs.kids, 0, 6);
+  while (cs.ages.length < cs.kids) cs.ages.push(8);
+  const ages = cs.ages.slice(0, cs.kids);
+  // child age selects
+  const agesEl = $('#c-ages');
+  if (agesEl.children.length !== cs.kids) {
+    agesEl.innerHTML = ages.map((a, i) => `<div class="field"><label for="c-age-${i}" style="text-transform:none;letter-spacing:0">Child ${i + 1} age</label><select class="input" id="c-age-${i}" data-age="${i}">${Array.from({ length: 18 }, (_, n) => `<option value="${n}" ${n === a ? 'selected' : ''}>${n < 1 ? 'Under 1' : n + (n === 1 ? ' yr' : ' yrs')}</option>`).join('')}</select></div>`).join('');
+  }
+  const kAdult = ages.filter(a => a >= 12).length, kChild = ages.filter(a => a >= 5 && a < 12).length, kFree = ages.filter(a => a < 5).length;
+  const payAdults = cs.adults + kAdult;
+  const suggested = Math.max(1, Math.floor(payAdults / 2));
+  if (!cs.roomsTouched) cs.rooms = suggested;
+  cs.rooms = clamp(cs.rooms, 1, payAdults);
+  const singles = Math.max(0, Math.min(cs.rooms, 2 * cs.rooms - payAdults));
+  const dep = p.deps.find(d => d.d === cs.dep) || p.deps[0];
+  const rate = p.price * (dep.peak ? 1.1 : 1), childRate = rate * .6;
+  const travellers = cs.adults + cs.kids;
+  const rows = [];
+  rows.push([`Adult fare × ${payAdults}${kAdult ? ` (incl. ${kAdult} child 12+)` : ''}${dep.peak ? ' · peak' : ''}`, rate * payAdults]);
+  if (kChild) rows.push([`Child 5–11 × ${kChild} at 60%`, childRate * kChild]);
+  if (kFree) rows.push([`Child under 5 × ${kFree}`, 0]);
+  if (singles) rows.push([`Single-room supplement × ${singles}`, rate * .35 * singles]);
+  if (cs.ins) rows.push([`Travel insurance × ${travellers}`, cs.insRate * travellers]);
+  if (cs.tr) rows.push(['Private airport transfers', cs.trRate]);
+  const sub = rows.reduce((s, r) => s + r[1], 0), gst = sub * .05, total = sub + gst;
+  lastCalc = { payAdults, kChild, kFree, rooms: cs.rooms, travellers, sub, gst, total, dep: dep.d, peak: !!dep.peak };
+  $('#c-break').innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1] ? fmt(r[1]) : 'Free'}</dd></div>`).join('') +
+    `<div class="sub"><dt>Subtotal</dt><dd>${fmt(sub)}</dd></div><div><dt>GST @ 5%</dt><dd>${fmt(gst)}</dd></div>` +
+    (p.region === 'intl' ? `<div><dt style="font-size:12.5px">TCS applies on international packages and is adjusted against your income tax.</dt><dd></dd></div>` : '');
+  $('#c-total').textContent = fmt(total);
+  const hint = cs.rooms === suggested
+    ? `Suggested: ${suggested} room${suggested > 1 ? 's' : ''} for ${payAdults} adult${payAdults > 1 ? 's' : ''}${payAdults % 2 && payAdults > 1 ? ' (one with an extra bed)' : ''}.`
+    : `We’d suggest ${suggested} room${suggested > 1 ? 's' : ''}. ${singles ? 'Single occupancy adds a supplement.' : ''}`;
+  $('#c-rooms-hint').textContent = hint;
+  if (writeInputs) { $('#c-adults').value = cs.adults; $('#c-kids').value = cs.kids; $('#c-rooms').value = cs.rooms; }
+  else if (!cs.roomsTouched) $('#c-rooms').value = cs.rooms;
+  $('#c-dep').value = cs.dep;
+  $$('[data-dep]', mBody).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dep === cs.dep)));
+  const bt = $('#book-total'); if (bt) bt.textContent = fmt(total);
+}
+
+function renderBook() {
+  $('#book').innerHTML = `<form class="panel" id="book-form" novalidate>
+      <h3 style="margin:0">Request this trip</h3>
+      <p class="hint">Your planner calls to confirm availability and hotels. Nothing is charged online.</p>
+      <div class="field"><label for="b-name">Lead traveller’s name</label><input class="input" id="b-name" autocomplete="name" aria-describedby="e-b-name"><p class="err" id="e-b-name"></p></div>
+      <div class="field"><label for="b-mobile">Mobile number</label><div class="tel"><span>+91</span><input class="input" id="b-mobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel-national" placeholder="10-digit mobile" aria-describedby="e-b-mobile"></div><p class="err" id="e-b-mobile"></p></div>
+      <div class="field"><label for="b-email">Email</label><input class="input" id="b-email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="e-b-email"><p class="err" id="e-b-email"></p></div>
+      <button class="btn btn-primary btn-block" type="submit">Send booking request · <span id="book-total"></span></button>
+      <p class="demo-note">Demo site — no booking is made and nothing leaves your browser.</p>
+    </form>`;
+}
+mBody.addEventListener('submit', e => {
+  if (e.target.id === 'calc') { e.preventDefault(); return; }
+  if (e.target.id !== 'book-form') return;
+  e.preventDefault();
+  const n = $('#b-name'), m = $('#b-mobile'), em = $('#b-email');
+  const name = n.value.trim(), mob = cleanMobile(m.value), mail = em.value.trim();
+  const ok1 = setErr(n, $('#e-b-name'), name.length < 2 ? 'Please enter the lead traveller’s name.' : '');
+  const ok2 = setErr(m, $('#e-b-mobile'), !mob ? 'Please enter a mobile number.' : !MOBILE_RE.test(mob) ? 'Enter a valid 10-digit Indian mobile number starting with 6–9.' : '');
+  const ok3 = setErr(em, $('#e-b-email'), !mail ? 'Please enter an email address.' : !EMAIL_RE.test(mail) ? 'That email address doesn’t look right.' : '');
+  if (!(ok1 && ok2 && ok3)) { (!ok1 ? n : !ok2 ? m : em).focus(); return; }
+  const c = lastCalc, p = cur;
+  const party = `${cs.adults} adult${cs.adults > 1 ? 's' : ''}${cs.kids ? `, ${cs.kids} child${cs.kids > 1 ? 'ren' : ''}` : ''} · ${c.rooms} room${c.rooms > 1 ? 's' : ''}`;
+  const ref = makeRef('PJ-');
+  addReq({ ref, kind: 'package', pkg: p.id, title: p.title, date: c.dep, party, total: Math.round(c.total), name, mobile: '•••••' + mob.slice(-5), created: Date.now() });
+  const adds = [cs.ins && 'Travel insurance', cs.tr && 'Airport transfers'].filter(Boolean).join(', ') || 'None';
+  $('#book').innerHTML = `<div class="panel success" tabindex="-1" id="book-done">
+      <div class="success-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h3>Request received</h3>
+      <p>Thanks, ${esc(name.split(' ')[0])}. Your reference is</p>
+      <span class="ref">${ref}</span>
+      <dl class="summary">
+        <dt>Trip</dt><dd>${esc(p.title)}</dd>
+        <dt>Departure</dt><dd>${fmtDate(c.dep)}${c.peak ? ' (peak)' : ''}</dd>
+        <dt>Travellers</dt><dd>${esc(party)}</dd>
+        <dt>Add-ons</dt><dd>${adds}</dd>
+        <dt>Estimate</dt><dd>${fmt(c.total)} incl. GST</dd>
+        <dt>Contact</dt><dd>+91 ${'•••••' + mob.slice(-5)}</dd>
+      </dl>
+      <span class="demo-flag">Demo — no booking was made</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-sm" type="button" id="see-reqs">View my trip requests</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-close>Close</button>
+      </div>
+    </div>`;
+  $('#book-done').focus();
+});
+mBody.addEventListener('click', e => {
+  if (e.target.closest('#see-reqs')) { closeModal(); scrollToEl($('#my-trips')); }
+});
+
+/* ---------- FAQ ---------- */
+const FAQS = [
+  ['Are flights included in the price?', 'For international trips, return economy flights from Ahmedabad are included in the listed “from” price, and we re-check fares when you book. For trips within India, flights or trains to the start point are not included — we’re happy to book them for you at actual cost.'],
+  ['What is a fixed group departure?', 'A set date on which a small group travels together with a Pathik trip host, sharing vehicles and sightseeing. It’s a relaxed way to travel solo or as a couple, and usually the best value. Prices for these dates are shown on each trip.'],
+  ['Can I make a listed trip private or change it?', 'Yes. Any trip can run as a private departure on your dates, with hotel upgrades, extra nights or a slower pace. Use “Plan a custom trip” or call us and we’ll rework the itinerary and price.'],
+  ['How does your visa help work?', 'For international trips we send a checklist for each traveller, review your forms and documents, and provide hotel and flight confirmations in the format consulates expect. Visa fees are extra, and the final decision always rests with the embassy.'],
+  ['How do payments and cancellations work?', 'A 25% part-payment by UPI, card or net banking confirms your trip; the balance is due 21 days before departure. Cancellation charges depend on how close to departure you cancel and on airline and hotel rules — the exact slab is written on your quotation before you pay.'],
+  ['Are the prices final?', 'Prices are “from” per person on twin sharing for the lowest-season date. Peak dates, single rooms and add-ons change the total, which the price calculator shows. 5% GST is added on tour packages, and TCS applies to international packages under Indian tax rules.']
+];
+$('#faq-acc').innerHTML = FAQS.map((f, i) => `<div class="acc-item"><h3 style="margin:0"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="faq-${i}" id="faqb-${i}">${esc(f[0])}<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-panel" id="faq-${i}" role="region" aria-labelledby="faqb-${i}" hidden><p>${esc(f[1])}</p></div></div>`).join('');
+$('#faq-acc').addEventListener('click', e => { const b = e.target.closest('.acc-btn'); if (b) toggleAcc(b); });
+
+/* ---------- Custom planner ---------- */
+const pf = $('#plan-form'), steps = $$('.pstep', pf), STEP_NAMES = ['Where', 'When', 'Who', 'Budget', 'Interests'];
+let ps = 1;
+function showStep(n, focus = true) {
+  ps = n;
+  steps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  $('#plan-bar').style.width = (n / 5 * 100) + '%';
+  $('.progress', pf).setAttribute('aria-valuenow', String(n));
+  $('.progress', pf).setAttribute('aria-valuetext', `Step ${n} of 5: ${STEP_NAMES[n - 1]}`);
+  $('#plan-step-title').textContent = STEP_NAMES[n - 1];
+  $('#plan-step-count').textContent = `Step ${n} of 5`;
+  $$('#plan-labels li').forEach((li, i) => li.classList.toggle('on', i < n));
+  $('#plan-back').disabled = n === 1;
+  $('#plan-next').textContent = n === 5 ? 'Send my plan request' : 'Next';
+  if (focus) { const lg = $(`.pstep[data-step="${n}"] legend`, pf); lg.setAttribute('tabindex', '-1'); lg.focus({ preventScroll: true }); }
+}
+const radioVal = name => { const r = $(`input[name="${name}"]:checked`, pf); return r ? r.value : ''; };
+function errMsg(id, msg) { const el = $('#' + id); el.textContent = msg || ''; return !msg; }
+function validateStep(n) {
+  if (n === 1) return errMsg('e-p-region', radioVal('p-region') ? '' : 'Choose where you’d like to go.');
+  if (n === 2) {
+    const a = setErr($('#p-month'), $('#e-p-month'), $('#p-month').value ? '' : 'Choose a month.');
+    const b = setErr($('#p-nights'), $('#e-p-nights'), $('#p-nights').value ? '' : 'Choose a trip length.');
+    return a && b;
+  }
+  if (n === 3) return errMsg('e-p-who', radioVal('p-who') ? '' : 'Tell us who’s travelling.');
+  if (n === 4) return errMsg('e-p-budget', radioVal('p-budget') ? '' : 'Pick a budget range.');
+  if (n === 5) {
+    const ints = $$('input[name="p-int"]:checked', pf);
+    const a = errMsg('e-p-int', ints.length ? '' : 'Pick at least one interest.');
+    const nm = $('#p-name').value.trim(), mb = cleanMobile($('#p-mobile').value);
+    const b = setErr($('#p-name'), $('#e-p-name'), nm.length < 2 ? 'Please enter your name.' : '');
+    const c = setErr($('#p-mobile'), $('#e-p-mobile'), !MOBILE_RE.test(mb) ? 'Enter a valid 10-digit Indian mobile number.' : '');
+    return a && b && c;
+  }
+  return true;
+}
+pf.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!validateStep(ps)) { const firstErr = $(`.pstep[data-step="${ps}"] [aria-invalid="true"], .pstep[data-step="${ps}"] input`, pf); if (firstErr) firstErr.focus(); return; }
+  if (ps < 5) { showStep(ps + 1); return; }
+  const name = $('#p-name').value.trim();
+  const ad = clamp(parseInt($('#p-adults').value, 10) || 1, 1, 30), kd = clamp(parseInt($('#p-kids').value, 10) || 0, 0, 20);
+  const ints = $$('input[name="p-int"]:checked', pf).map(i => i.value);
+  const month = MONTHS[+$('#p-month').value - 1];
+  const places = $('#p-places').value.trim();
+  const ref = makeRef('PJ-');
+  const party = `${ad} adult${ad > 1 ? 's' : ''}${kd ? `, ${kd} child${kd > 1 ? 'ren' : ''}` : ''} · ${radioVal('p-who')}`;
+  addReq({ ref, kind: 'custom', title: 'Custom trip — ' + (places || radioVal('p-region')), dateText: `${month}, ${$('#p-nights').value}${$('#p-flex').checked ? ' (flexible)' : ''}`, party, budget: radioVal('p-budget') + ' per person', name, created: Date.now() });
+  pf.hidden = true;
+  const done = $('#plan-done');
+  done.hidden = false;
+  done.innerHTML = `<div class="success" tabindex="-1" id="plan-ok">
+    <div class="success-ic"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+    <h3>Thank you, ${esc(name.split(' ')[0])}!</h3>
+    <p>Your planner would normally call within a working day with a draft itinerary. Your reference:</p>
+    <span class="ref">${ref}</span>
+    <dl class="summary">
+      <dt>Where</dt><dd>${esc(radioVal('p-region'))}${places ? ' — ' + esc(places) : ''}</dd>
+      <dt>When</dt><dd>${esc(month)}, ${esc($('#p-nights').value)}${$('#p-flex').checked ? ' · flexible' : ''}</dd>
+      <dt>Who</dt><dd>${esc(party)}</dd>
+      <dt>Budget</dt><dd>${esc(radioVal('p-budget'))} pp · ${esc(radioVal('p-stay'))} stays</dd>
+      <dt>Interests</dt><dd>${esc(ints.join(', '))}</dd>
+    </dl>
+    <span class="demo-flag">Demo — nothing was sent</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-sm" href="#my-trips">View my trip requests</a><button class="btn btn-ghost btn-sm" type="button" id="plan-again">Plan another trip</button></div>
+  </div>`;
+  $('#plan-ok').focus();
+});
+$('#plan-back').addEventListener('click', () => { if (ps > 1) showStep(ps - 1); });
+pf.addEventListener('click', e => {
+  const b = e.target.closest('[data-ps]'); if (!b) return;
+  const inp = $('#' + b.dataset.ps); const v = (parseInt(inp.value, 10) || 0) + +b.dataset.d;
+  inp.value = clamp(v, +inp.min, +inp.max);
+});
+pf.addEventListener('change', e => {
+  if (e.target.name === 'p-region') errMsg('e-p-region', '');
+  if (e.target.name === 'p-who') errMsg('e-p-who', '');
+  if (e.target.name === 'p-budget') errMsg('e-p-budget', '');
+  if (e.target.name === 'p-int') errMsg('e-p-int', '');
+});
+$('#plan-done').addEventListener('click', e => {
+  if (!e.target.closest('#plan-again')) return;
+  pf.reset(); $$('[aria-invalid]', pf).forEach(i => i.setAttribute('aria-invalid', 'false')); $$('.err', pf).forEach(x => x.textContent = '');
+  $('#plan-done').hidden = true; pf.hidden = false; showStep(1);
+});
+
+/* ---------- Reveal ---------- */
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('reveal-on');
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+}
+
+/* ---------- Init ---------- */
+showStep(1, false);
+render();
+renderReqs();
+})();
+</script>
+</body>
+</html>
