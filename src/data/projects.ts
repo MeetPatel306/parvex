@@ -1,4 +1,5 @@
 import type { CaseStudyProject } from "@/types";
+import { SITE_URL } from "@/data/company";
 
 /**
  * PARVEX — master project data store (static fallback + CMS seed source).
@@ -263,6 +264,178 @@ export const PROJECTS: CaseStudyProject[] = [
       { name: "TypeScript", category: "Frontend" },
       { name: "Cloudinary", category: "Media" },
       { name: "FFmpeg", category: "Video Processing" },
+    ],
+    gallery: [],
+    results: [],
+    nextProject: "dantara-dental-studio",
+  },
+
+  // Concept projects: real, working sites for fictional brands, built by
+  // Parvex to show how we would approach each kind of business. The brands,
+  // people, addresses and listings are invented and every site says so on
+  // the page. Nothing here claims a client, a launch or a measured result.
+  {
+    slug: "dantara-dental-studio",
+    title: "Dantara Dental Studio",
+    subtitle: "Clinic website with online booking",
+    category: "Healthcare / Clinic",
+    year: "2026",
+    client: "Concept — fictional brand",
+    status: "Concept",
+    duration: "",
+    description:
+      "A website concept for a neighbourhood dental clinic: treatments with starting prices, the dentists, live opening hours and an appointment flow that books a real time slot in a few taps.",
+    coverImage: "/assets/projects/covers/concept-clinic.jpg",
+    coverImageAlt: "Dantara Dental Studio concept website — hero section with the Book appointment button",
+    thumbnail: "/assets/projects/covers/concept-clinic.jpg",
+    thumbnailAlt: "Dantara Dental Studio clinic website concept",
+    liveUrl: `${SITE_URL}/concepts/clinic`,
+    services: ["UI/UX Design", "Web Development", "Booking Flow"],
+    challenge:
+      "Most small clinics still book every visit over the phone. Patients call during working hours, wait on hold and often don't know what a treatment costs until they're in the chair. The front desk spends its day answering the same questions.",
+    solution:
+      "A calm, clear site that answers the usual questions up front — treatments, starting prices, who the dentists are, when the clinic is open — and lets a patient pick a treatment, a dentist, a day and a free slot without calling.",
+    research:
+      "We mapped the questions a front desk hears most often and gave each one a place on the page: price, duration, timings, payment options and what to expect at a first visit.",
+    development:
+      "Built as a fast, dependency-free site in plain HTML, CSS and JavaScript so it loads quickly on any phone. In the concept, bookings are kept in the browser; for a real clinic the same flow connects to Google Calendar, a clinic system or WhatsApp notifications.",
+    features: [
+      { title: "Appointment booking", detail: "Choose a treatment, a dentist or 'any', a date and a free time slot, then confirm with a name and mobile number. Sundays are closed and taken slots are greyed out." },
+      { title: "Add to calendar", detail: "The confirmation gives a booking reference and a calendar file the patient can save." },
+      { title: "Upcoming visits", detail: "Patients see the visits they booked on this device and can cancel one." },
+      { title: "Live opening hours", detail: "The hours table highlights today and shows whether the clinic is open right now." },
+      { title: "Treatments and prices", detail: "Eight treatments with a starting price and how long each takes." },
+    ],
+    technology: [
+      { name: "HTML", category: "Frontend" },
+      { name: "CSS", category: "Frontend" },
+      { name: "JavaScript", category: "Frontend" },
+    ],
+    gallery: [],
+    results: [],
+    nextProject: "ketaki-salon-spa",
+  },
+
+  {
+    slug: "ketaki-salon-spa",
+    title: "Ketaki Salon & Spa",
+    subtitle: "Salon website with service menu and booking",
+    category: "Beauty / Salon & Spa",
+    year: "2026",
+    client: "Concept — fictional brand",
+    status: "Concept",
+    duration: "",
+    description:
+      "A website concept for a premium salon and day spa: a full service menu, a booking bag that adds up price and time, slot booking with a chosen stylist, memberships and gift cards.",
+    coverImage: "/assets/projects/covers/concept-salon.jpg",
+    coverImageAlt: "Ketaki Salon & Spa concept website — hero section and service menu",
+    thumbnail: "/assets/projects/covers/concept-salon.jpg",
+    thumbnailAlt: "Ketaki Salon & Spa website concept",
+    liveUrl: `${SITE_URL}/concepts/salon`,
+    services: ["UI/UX Design", "Web Development", "Booking Flow"],
+    challenge:
+      "Salon clients usually book over Instagram DMs or phone calls, asking for prices one service at a time. Combining a haircut, a facial and a manicure means a long back-and-forth to find a slot long enough for all three.",
+    solution:
+      "A menu that shows every service with its price and duration. Clients add services to a bag that totals the cost and time, pick a stylist and only see slots long enough for everything they chose.",
+    research:
+      "We designed around how people actually choose salon services — browsing by category, combining several, and caring as much about how long it takes as what it costs.",
+    development:
+      "Plain HTML, CSS and JavaScript for a fast, light site. In the concept, bookings are kept in the browser; for a real salon the same flow connects to a calendar, a booking tool or WhatsApp.",
+    features: [
+      { title: "Service menu", detail: "Hair, skin, nails, spa and bridal services with price, duration and a short description." },
+      { title: "Booking bag", detail: "Add several services and see the total price and total time update as you go." },
+      { title: "Slot booking", detail: "Pick a stylist or no preference, a date and a slot that fits the full booking; taken slots are hidden." },
+      { title: "Memberships and gift cards", detail: "Three packages, plus a gift-card builder that previews the card with the amount and message." },
+      { title: "My bookings", detail: "Clients see bookings made on this device and can cancel one." },
+    ],
+    technology: [
+      { name: "HTML", category: "Frontend" },
+      { name: "CSS", category: "Frontend" },
+      { name: "JavaScript", category: "Frontend" },
+    ],
+    gallery: [],
+    results: [],
+    nextProject: "nivaas-realty",
+  },
+
+  {
+    slug: "nivaas-realty",
+    title: "Nivaas Realty",
+    subtitle: "Property listings with search and enquiries",
+    category: "Real Estate",
+    year: "2026",
+    client: "Concept — fictional brand",
+    status: "Concept",
+    duration: "",
+    description:
+      "A website concept for a property consultancy in Ahmedabad: searchable buy and rent listings with filters, saved homes, a detail view with an EMI calculator, and enquiry forms that go straight to the team.",
+    coverImage: "/assets/projects/covers/concept-realty.jpg",
+    coverImageAlt: "Nivaas Realty concept website — property search and listings grid",
+    thumbnail: "/assets/projects/covers/concept-realty.jpg",
+    thumbnailAlt: "Nivaas Realty property website concept",
+    liveUrl: `${SITE_URL}/concepts/realty`,
+    services: ["UI/UX Design", "Web Development", "Lead Capture"],
+    challenge:
+      "Property brokers often share listings as forwarded WhatsApp images and PDFs. Buyers can't search or compare, and every serious enquiry starts with the same questions about size, price, possession and EMI.",
+    solution:
+      "A proper listings site: search by buy or rent, locality, type and budget, narrow by BHK and furnishing, save favourites, and open any property to see its specs, work out the EMI and send an enquiry with a preferred visit date.",
+    research:
+      "We built the filters around how people in Ahmedabad actually search — by locality first, then budget and BHK — and put the EMI question right next to the price.",
+    development:
+      "Plain HTML, CSS and JavaScript with listings held as data, so filters, sorting and saved homes are instant. Filters are kept in the address so a search can be shared. For a real agency, listings come from a sheet or CMS and enquiries go to email, a CRM or WhatsApp.",
+    features: [
+      { title: "Search and filters", detail: "Buy or rent, locality, property type, budget, BHK and furnishing, with sorting and a live result count." },
+      { title: "Saved homes", detail: "Heart a listing to save it and view all saved homes in one place." },
+      { title: "Listing details", detail: "Specs, amenities and locality notes for every property." },
+      { title: "EMI calculator", detail: "Adjust loan amount, interest rate and tenure to see the monthly EMI and total interest." },
+      { title: "Enquiry and listing forms", detail: "Enquire about a property with a preferred visit date, or submit your own property to list." },
+    ],
+    technology: [
+      { name: "HTML", category: "Frontend" },
+      { name: "CSS", category: "Frontend" },
+      { name: "JavaScript", category: "Frontend" },
+    ],
+    gallery: [],
+    results: [],
+    nextProject: "pathik-journeys",
+  },
+
+  {
+    slug: "pathik-journeys",
+    title: "Pathik Journeys",
+    subtitle: "Tour packages with itineraries and pricing",
+    category: "Travel / Tour Operator",
+    year: "2026",
+    client: "Concept — fictional brand",
+    status: "Concept",
+    duration: "",
+    description:
+      "A website concept for a tour operator: a trip finder, India and international packages with day-by-day itineraries, a price calculator for the whole group and a step-by-step custom trip planner.",
+    coverImage: "/assets/projects/covers/concept-travel.jpg",
+    coverImageAlt: "Pathik Journeys concept website — trip finder and tour package cards",
+    thumbnail: "/assets/projects/covers/concept-travel.jpg",
+    thumbnailAlt: "Pathik Journeys travel website concept",
+    liveUrl: `${SITE_URL}/concepts/travel`,
+    services: ["UI/UX Design", "Web Development", "Lead Capture"],
+    challenge:
+      "Travel agents spend hours sending the same itinerary PDFs and quoting prices by hand for every family — adults, children, rooms and add-ons all change the total.",
+    solution:
+      "Every package has its full itinerary, inclusions and departure dates on the page, and a calculator works out the total for the exact group before they send a booking request. Travellers with their own idea use a short custom-trip form.",
+    research:
+      "We looked at what travellers ask before paying a deposit — what's included, which days, how much for our group — and answered each one on the package page.",
+    development:
+      "Plain HTML, CSS and JavaScript with packages held as data, so filtering and pricing are instant. For a real agency, packages come from a sheet or CMS and requests go to email, a CRM or WhatsApp.",
+    features: [
+      { title: "Trip finder", detail: "Search by India or international, month, trip length and budget." },
+      { title: "Package filters and wishlist", detail: "Filter by trip style, sort by price or length, and save favourite packages." },
+      { title: "Day-by-day itineraries", detail: "Each package lists its days, inclusions, exclusions and group departure dates." },
+      { title: "Group price calculator", detail: "Adults, children, rooms and add-ons give a live total including GST before a booking request." },
+      { title: "Custom trip planner", detail: "A short step-by-step form for travellers who want a trip built around them." },
+    ],
+    technology: [
+      { name: "HTML", category: "Frontend" },
+      { name: "CSS", category: "Frontend" },
+      { name: "JavaScript", category: "Frontend" },
     ],
     gallery: [],
     results: [],

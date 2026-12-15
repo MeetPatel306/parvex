@@ -35,7 +35,17 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "4.5mb",
     },
   },
-  allowedDevOrigins: ["*.trycloudflare.com", "192.168.29.112"],
+  // Concept sample sites are plain HTML in public/concepts/<name>/index.html.
+  // Serve them at clean URLs like /concepts/clinic.
+  async rewrites() {
+    return [
+      {
+        source: "/concepts/:site(clinic|salon|realty|travel)",
+        destination: "/concepts/:site/index.html",
+      },
+    ];
+  },
+  allowedDevOrigins:["*.trycloudflare.com", "192.168.29.112"],
 };
 
 export default nextConfig;
